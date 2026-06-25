@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moleküler Biyoloji Final Hazırlığı 🧬</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.8);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-cyan: #06b6d4;
+  --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  --gradient-2: linear-gradient(135deg, #10b981, #06b6d4);
+  --gradient-3: linear-gradient(135deg, #f59e0b, #f43f5e);
+  --gradient-4: linear-gradient(135deg, #ec4899, #8b5cf6);
+  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background animated gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+  z-index: -1;
+  animation: bgPulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ====== NAV SIDEBAR ====== */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 300px; height: 100vh;
+  background: rgba(10, 14, 26, 0.95);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border-glass);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 24px 0;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.sidebar.hidden { transform: translateX(-100%); }
+
+.sidebar-header {
+  padding: 30px 20px 20px;
+  border-bottom: 1px solid var(--border-glass);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.sidebar-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.sidebar-header p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nav-section {
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.nav-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 8px 12px 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--accent-blue);
+}
+
+.nav-link .nav-icon {
+  font-size: 16px;
+  width: 24px;
+  text-align: center;
+}
+
+/* ====== TOGGLE BUTTON ====== */
+.sidebar-toggle {
+  position: fixed;
+  top: 16px; left: 16px;
+  z-index: 400;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* ====== MAIN CONTENT ====== */
+.main-content {
+  margin-left: 300px;
+  padding: 40px 60px;
+  max-width: 1100px;
+  transition: margin-left 0.3s ease;
+}
+.main-content.expanded {
+  margin-left: 0;
+}
+
+/* ====== HERO ====== */
+.hero {
+  text-align: center;
+  padding: 60px 0 40px;
+  margin-bottom: 40px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Big Picture Card */
+.big-picture {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 48px;
+  backdrop-filter: blur(20px);
+}
+
+.big-picture h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--accent-cyan);
+}
+
+.central-dogma-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.dogma-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  min-width: 100px;
+}
+
+.dogma-step .mol { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+.dogma-step .label { font-size: 12px; color: var(--text-muted); }
+.dogma-step.dna .mol { color: var(--accent-blue); }
+.dogma-step.rna .mol { color: var(--accent-emerald); }
+.dogma-step.protein .mol { color: var(--accent-amber); }
+.dogma-arrow { font-size: 24px; color: var(--text-muted); }
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.topic-item:hover {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: var(--text-primary);
+}
+
+.topic-item .emoji { font-size: 20px; }
+
+/* ====== SECTIONS ====== */
+.section {
+  margin-bottom: 64px;
+  scroll-margin-top: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* ====== SUB-SECTIONS ====== */
+.subsection {
+  margin-bottom: 36px;
+  scroll-margin-top: 24px;
+}
+
+.subsection h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subsection h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: var(--accent-purple);
+}
+
+.subsection p, .subsection li {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.subsection ul, .subsection ol {
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.subsection li { margin-bottom: 6px; }
+
+/* ====== INFO BOXES ====== */
+.info-box {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 16px 0;
+  border-left: 4px solid;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.info-box.important {
+  border-color: var(--accent-amber);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.info-box.tip {
+  border-color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.info-box.warning {
+  border-color: var(--accent-rose);
+  background: rgba(244, 63, 94, 0.05);
+}
+
+.info-box.note {
+  border-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.info-box .box-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.info-box.important .box-title { color: var(--accent-amber); }
+.info-box.tip .box-title { color: var(--accent-emerald); }
+.info-box.warning .box-title { color: var(--accent-rose); }
+.info-box.note .box-title { color: var(--accent-blue); }
+
+/* ====== TABLES ====== */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent-blue);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-glass);
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+}
+
+tr:hover td {
+  background: rgba(59, 130, 246, 0.03);
+}
+
+tr:last-child td { border-bottom: none; }
+
+/* ====== CODE/ENZYME BOXES ====== */
+.enzyme-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0;
+  transition: all 0.2s ease;
+}
+
+.enzyme-card:hover {
+  border-color: rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-glow);
+}
+
+.enzyme-card h5 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enzyme-card p, .enzyme-card li {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Pathway/Flow */
+.pathway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 16px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+}
+
+.pathway-step {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.pathway-arrow {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+/* ====== COMPARISON CARDS ====== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.compare-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+}
+
+.compare-card h5 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+/* ====== EXAM SECTION ====== */
+.exam-question {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0;
+  transition: all 0.2s ease;
+}
+
+.exam-question:hover {
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.q-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--gradient-4);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.q-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.q-answer {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  margin-top: 8px;
+}
+
+.q-answer .answer-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-emerald);
+  margin-bottom: 4px;
+}
+
+.q-answer p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.q-answer .explanation {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Toggle answer button */
+.toggle-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: var(--accent-purple);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.toggle-answer:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* ====== GLOSSARY ====== */
+.glossary-search {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+}
+
+.glossary-search:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+.glossary-search::placeholder { color: var(--text-muted); }
+
+/* ====== KEY FORMULA ====== */
+.key-formula {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: var(--accent-purple);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Highlight */
+mark {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-amber);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+strong { color: var(--text-primary); }
+
+/* ====== BACK TO TOP ====== */
+.back-to-top {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: var(--gradient-1);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 99998;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress bar */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--gradient-1);
+  z-index: 300;
+  transition: width 0.1s linear;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.visible { transform: translateX(0); }
+  .sidebar-toggle { display: flex; }
+  .main-content { margin-left: 0; padding: 20px 16px; }
+  .hero h1 { font-size: 28px; }
+  .section-header h2 { font-size: 22px; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+  .draw-toolbar { gap: 4px; padding: 8px 10px; bottom: 16px; border-radius: 16px; max-width: 95vw; overflow-x: auto; }
+  .draw-btn { width: 34px; height: 34px; font-size: 15px; }
+  .color-swatch { width: 20px; height: 20px; }
+  .size-slider { width: 50px; }
+  .draw-mode-toggle { bottom: 16px; right: 16px; width: 46px; height: 46px; font-size: 19px; }
+  .back-to-top { bottom: 16px; right: 68px; }
+}
+@media (max-width: 480px) {
+  .main-content { padding: 14px 10px; }
+  .hero h1 { font-size: 22px; }
+  .hero p { font-size: 14px; }
+  .subsection h3 { font-size: 16px; }
+  .subsection h4 { font-size: 14px; }
+  table { font-size: 12px; }
+  td, th { padding: 6px 8px; }
+  .draw-toolbar .separator { display: none; }
+  .top-banner { font-size: 13px !important; padding: 10px 12px !important; }
+  .top-banner .banner-sub { font-size: 10px !important; }
+}
+
+/* ====== TAB SYSTEM ====== */
+.tab-container { margin: 16px 0; }
+.tab-buttons {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--text-secondary); }
+.tab-btn.active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+}
+
+.tab-panel {
+  display: none;
+  padding: 20px 0;
+}
+
+.tab-panel.active { display: block; }
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+}
+
+.stat-card .stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Color Coding for sections */
+.sec-color-1 { background: var(--gradient-1); }
+.sec-color-2 { background: var(--gradient-2); }
+.sec-color-3 { background: var(--gradient-3); }
+.sec-color-4 { background: var(--gradient-4); }
+.sec-color-5 { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.sec-color-6 { background: linear-gradient(135deg, #f43f5e, #f59e0b); }
+.sec-color-7 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+/* ====== DRAWING / ANNOTATION LAYER ====== */
+#drawingCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 200;          /* above sidebar(100) and back-to-top(100) */
+  pointer-events: none;
+  touch-action: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#drawingCanvas.active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+#drawingCanvas.eraser-cursor {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='4' y='4' width='16' height='16' rx='3' fill='%23ff475a' fill-opacity='0.5' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Drawing Toolbar */
+.draw-toolbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;         /* above canvas */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: manipulation;
+  transition: opacity 0.3s, transform 0.3s;
+  transform: translateX(-50%) translateY(20px);
+}
+.draw-toolbar.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.draw-toolbar .separator {
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.12);
+  margin: 0 4px;
+}
+
+.draw-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;   /* minimum Apple HIG touch target */
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.draw-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: #e2e8f0;
+}
+.draw-btn.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #3b82f6;
+}
+.draw-btn.active-eraser {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #f43f5e;
+}
+.draw-btn .tooltip {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-size: 11px;
+  color: #e2e8f0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.draw-btn:hover .tooltip { opacity: 1; }
+
+/* Color swatches */
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 0 0 0 transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+.color-swatch.selected {
+  border-color: white;
+  box-shadow: 0 0 8px rgba(255,255,255,0.3);
+  transform: scale(1.2);
+}
+
+/* Size slider */
+.size-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 70px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.15);
+  outline: none;
+}
+.size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid white;
+  cursor: pointer;
+}
+.size-slider::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+/* Floating toggle button for drawing mode */
+.draw-mode-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 80px;
+  z-index: 2000;         /* must be ABOVE canvas (200) */
+  width: 64px; height: 64px;   /* larger for iPad touch target */
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #94a3b8;
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  /* Explicit pointer events to prevent canvas from stealing touches */
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.draw-mode-toggle:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+.draw-mode-toggle.active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 24px rgba(59, 130, 246, 0.4);
+}
+
+/* Undo feedback animation */
+@keyframes undoPulse {
+  0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+  100% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+}
+.draw-btn.pulse { animation: undoPulse 0.3s ease; }
+
+/* ====== TOP BANNER ====== */
+.top-banner {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 30%, #4c1d95 60%, #581c87 100%);
+  color: white;
+  text-align: center;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+  z-index: 500;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+.top-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 200%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: bannerShimmer 4s ease-in-out infinite;
+}
+@keyframes bannerShimmer {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(50%); }
+}
+.top-banner .banner-main {
+  position: relative;
+  z-index: 1;
+}
+.top-banner .banner-sub {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-top: 2px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.top-banner .heart {
+  display: inline-block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  font-size: 18px;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.2); }
+  60% { transform: scale(1); }
+}
+
+/* ====== TABLE RESPONSIVE ====== */
+.table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; }
+
+/* ====== SYNC STATUS ====== */
+.sync-status {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.sync-status.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sync-status.saving { color: #f59e0b; }
+.sync-status.saved { color: #10b981; }
+.sync-status.error { color: #f43f5e; }
+</style>
+
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  <div class="banner-main">
+    Bunu herkes biliyor Selim Seher'i seviyor <span class="heart">💜</span> selobedosehotefo
+  </div>
+  <div class="banner-sub">forever & always</div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Sidebar Toggle -->
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+
+<!-- Sidebar Navigation -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>🧬 Mol. Biyoloji</h2>
+    <p>Final Hazırlık Rehberi</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Ders Notları</div>
+    <a class="nav-link" href="#bolum1"><span class="nav-icon">🧪</span> 1. DNA Replikasyonu</a>
+    <a class="nav-link" href="#bolum2"><span class="nav-icon">📝</span> 2. Transkripsiyon</a>
+    <a class="nav-link" href="#bolum3"><span class="nav-icon">⚙️</span> 3. Translasyon</a>
+    <a class="nav-link" href="#bolum4"><span class="nav-icon">🎛️</span> 4. Gen Regülasyonu</a>
+    <a class="nav-link" href="#bolum5"><span class="nav-icon">🔧</span> 5. Protein Olgunlaşması</a>
+    <a class="nav-link" href="#bolum6"><span class="nav-icon">🛠️</span> 6. DNA Tamir</a>
+    <a class="nav-link" href="#bolum7"><span class="nav-icon">📐</span> 7. Merkezi Dogma</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Ekstra</div>
+    <a class="nav-link" href="#mantik"><span class="nav-icon">🧠</span> Mantık Soruları</a>
+    <a class="nav-link" href="#sozluk"><span class="nav-icon">📖</span> Terim Sözlüğü</a>
+    <a class="nav-link" href="#sinav"><span class="nav-icon">📋</span> Sınav Soruları</a>
+    <a class="nav-link" href="#slayt-ek"><span class="nav-icon">📑</span> Slayt Ek Notları</a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content" id="mainContent">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎓 Final Hazırlık</div>
+  <h1>Moleküler Biyoloji<br>Final Rehberi 🧬</h1>
+  <p>Tüm konular, tablolar, enzimler ve sınav soruları — tek bir yerde, düzenli formatta.</p>
+</div>
+
+<!-- BIG PICTURE -->
+<div class="big-picture">
+  <h3>🎯 Büyük Resim: Bu Derste Ne Öğreniyoruz?</h3>
+  <p style="color: var(--text-secondary);">Düşün ki bir fabrika var. Bu fabrika protein üretiyor:</p>
+
+  <div class="central-dogma-flow">
+    <div class="dogma-step dna">
+      <div class="mol">DNA</div>
+      <div class="label">Plan</div>
+    </div>
+    <div class="dogma-arrow">→</div>
+    <div class="dogma-step rna">
+      <div class="mol">RNA</div>
+      <div class="label">Kopya</div>
+    </div>
+    <div class="dogma-arrow">→</div>
+    <div class="dogma-step protein">
+      <div class="mol">Protein</div>
+      <div class="label">Ürün</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-item"><span class="emoji">🧪</span> DNA nasıl kopyalanır? (Replikasyon)</div>
+    <div class="topic-item"><span class="emoji">📝</span> DNA→RNA nasıl yapılır? (Transkripsiyon)</div>
+    <div class="topic-item"><span class="emoji">⚙️</span> RNA→Protein nasıl? (Translasyon)</div>
+    <div class="topic-item"><span class="emoji">🎛️</span> Genler nasıl açılıp kapanır? (Regülasyon)</div>
+    <div class="topic-item"><span class="emoji">🔧</span> Proteinlere ne olur? (PTM)</div>
+    <div class="topic-item"><span class="emoji">🛠️</span> DNA bozulursa? (Tamir)</div>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 1: DNA REPLİKASYONU ===================== -->
+<div class="section" id="bolum1">
+  <div class="section-header">
+    <div class="section-number sec-color-1">1</div>
+    <h2>DNA Replikasyonu</h2>
+  </div>
+
+  <div class="subsection" id="replikasyon-neden">
+    <h3>1.1 Neden DNA Kopyalanmak Zorunda?</h3>
+    <p>Hücre bölünmek istediğinde, her yavru hücreye <strong>tam bir DNA kopyası</strong> vermesi lazım. Yoksa yavru hücre eksik bilgiyle doğar.</p>
+    <div class="info-box tip">
+      <div class="box-title">💡 Analoji</div>
+      <p>Bir kitabın tek kopyası var. İki kişiye vermek için fotokopi çekmek zorundasın.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.2 Replikasyon Modelleri</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-rose);">❌ Model 1: Konservatif</h5>
+        <ul><li>Eski iki zincir birlikte kalır</li><li>Tamamen yeni iki zincir oluşur</li><li>Sonuç: 1 eski + 1 yeni DNA</li><li><strong>YANLIŞ çıktı</strong></li></ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-rose);">❌ Model 2: Dispersif</h5>
+        <ul><li>Eski-yeni parçalar karışık dağılır</li><li>Her molekülde mozaik gibi</li><li><strong>YANLIŞ çıktı</strong></li></ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-emerald);">✅ Model 3: Yarı-Konservatif</h5>
+        <ul><li>Her yeni DNA'da 1 eski + 1 yeni zincir</li><li><strong>DOĞRU — Meselson & Stahl deneyi ile kanıtlandı</strong></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.3 Meselson-Stahl Deneyi (ÇOK ÖNEMLİ)</h3>
+    <div class="info-box important">
+      <div class="box-title">⚠️ Önemli</div>
+      <p>Bu deney yarı-konservatif replikasyonu kanıtlayan tarihi deneydir.</p>
+    </div>
+    <p><strong>Fikir:</strong> Azot (N) DNA'nın yapısında var. Normal azot <span class="key-formula">¹⁴N</span> (hafif), ağır azot <span class="key-formula">¹⁵N</span> (ağır). CsCl santrifüjüyle farklı ağırlıktaki DNA'lar farklı bantlarda toplanır.</p>
+    <h4>Adımlar:</h4>
+    <ol>
+      <li>E. coli bakterileri <strong>¹⁵N</strong> ortamda büyütüldü → Tüm DNA ağır</li>
+      <li>Bakteriler <strong>¹⁴N</strong> ortamına aktarıldı → 1 kez bölündü</li>
+      <li>DNA çıkarılıp santrifüjlendi</li>
+    </ol>
+    <h4>Sonuçlar:</h4>
+    <ul>
+      <li><strong>1. bölünme:</strong> Tek bant → orta yoğunlukta → Her DNA'da 1 eski (¹⁵N) + 1 yeni (¹⁴N) ✅</li>
+      <li><strong>2. bölünme:</strong> 2 bant (1 orta + 1 hafif) → Konservatif ve dispersif modeli çürüttü</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>1.4 Replikasyonun 9 Temel Kuralı</h3>
+    <div class="info-box warning">
+      <div class="box-title">📌 Ezberlenmeli!</div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>#</th><th>Kural</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Yarı-konservatiftir</strong></td></tr>
+          <tr><td>2</td><td>Bir orijin noktasından başlar</td></tr>
+          <tr><td>3</td><td>Sentez daima <span class="key-formula">5'→3'</span> yönünde olur</td></tr>
+          <tr><td>4</td><td>Uni veya bi-yönlü olabilir (genelde bi-yönlü)</td></tr>
+          <tr><td>5</td><td>Şablon DNA gerektirir</td></tr>
+          <tr><td>6</td><td>RNA primer gerektirir</td></tr>
+          <tr><td>7</td><td>DNA polimeraz enzimi gerektirir</td></tr>
+          <tr><td>8</td><td>Serbest nükleotidler (dNTP) gerektirir</td></tr>
+          <tr><td>9</td><td><strong>Yarı-süreksizdir</strong> (leading = sürekli, lagging = parçalı)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.5 Replikonlar</h3>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-blue);">3.2B</div><div class="stat-label">İnsan genomu (bp)</div></div>
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-emerald);">100K</div><div class="stat-label">Replikasyon orijini</div></div>
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-amber);">~60 dk</div><div class="stat-label">S fazında tamamlanır</div></div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Organizma</th><th>Replikon Sayısı</th><th>Fork Hızı</th></tr></thead>
+        <tbody>
+          <tr><td>E. coli</td><td>1</td><td>50.000 bp/dk</td></tr>
+          <tr><td>Maya</td><td>500</td><td>3.600 bp/dk</td></tr>
+          <tr><td>İnsan</td><td>10.000–100.000</td><td>~2.000 bp/dk</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.6–1.7 Leading vs Lagging Zincir</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-emerald);">Leading Strand (Öncü Zincir)</h5>
+        <ul>
+          <li>Replikasyon çatalıyla <strong>aynı yönde</strong></li>
+          <li>Tek bir primer yeterli</li>
+          <li><strong>Kesintisiz</strong> (sürekli) sentez</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-amber);">Lagging Strand (Gecikmiş Zincir)</h5>
+        <ul>
+          <li>Çatalın <strong>zıt yönünde</strong></li>
+          <li>Her fragment için <strong>yeni primer</strong></li>
+          <li><strong>Okazaki fragmanları</strong> ile parçalı sentez</li>
+          <li>Prokaryot: 1000–2000 nt / Ökaryot: 100–200 bp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.8 Temel Enzimler ve Proteinler</h3>
+
+    <div class="enzyme-card">
+      <h5>🔑 Helikaz (DnaB)</h5>
+      <ul>
+        <li>DNA'nın <strong>H bağlarını kırar</strong> → zincirleri ayırır</li>
+        <li>ATP enerjisi kullanır → Y şeklinde çatal oluşturur</li>
+        <li>Bozukluğu: <mark>Werner sendromu, Bloom sendromu</mark></li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 SSBP (Tek Zincir Bağlayıcı Proteinler)</h5>
+      <ul>
+        <li>Açılan tek zincire bağlanır → tekrar kapanmayı engeller</li>
+        <li>Nükleazlardan korur → bazları polimeraz için açıkta tutar</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 Topoisomeraz</h5>
+      <ul>
+        <li><strong>Tip I:</strong> Tek zinciri keser → stresi alır → yapıştırır (ATP <strong>gerekmez</strong>)</li>
+        <li><strong>Tip II (Giraz):</strong> Çift zinciri keser → negatif süpersarmal ekler (ATP <strong>gerekir</strong>)</li>
+        <li>Giraz → <mark>Florokinolonların</mark> hedefi (antibiyotik)</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 Primaz (DnaG)</h5>
+      <ul>
+        <li>Özel RNA polimeraz → ~15 nt RNA primer sentezler</li>
+        <li>DNA pol başlangıç yapamaz, primaz sıfırdan başlayabilir</li>
+        <li>Primazom = Primaz + Helikaz</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 DNA Polimeraz III (Ana Replikasyon Enzimi)</h5>
+      <ul>
+        <li>Hız: ~1000 nt/sn | Prosesivite: >500.000 nt</li>
+        <li>Hata oranı: 10⁷'de 1 (düzeltme öncesi) → 10¹⁰'da 1 (sonrası)</li>
+        <li>Aktiviteleri: <span class="key-formula">5'→3' polimerizasyon ✅</span> | <span class="key-formula">3'→5' ekzonükleaz ✅</span> | <span class="key-formula">5'→3' ekzonükleaz ❌</span></li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 DNA Polimeraz I</h5>
+      <ul>
+        <li>İlk keşfedilen ama <strong>ana replikasyon enzimi değil!</strong></li>
+        <li>Yavaş (20 nt/sn) → düşük prosesivite (20–50 nt)</li>
+        <li>Asıl görev: RNA primerleri sökmek + boşlukları doldurmak (<strong>nick translation</strong>)</li>
+        <li><strong>Klenow Fragmenti:</strong> Pol I'in büyük parçası → 5'→3' pol + 3'→5' proofreading VAR, 5'→3' ekzo YOK</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>🔑 DNA Ligaz</h5>
+      <ul>
+        <li>Okazaki fragmanları arasındaki <strong>nikleri</strong> kapatır</li>
+        <li>3'-OH ile 5'-fosfat arasında fosfodiester bağı oluşturur</li>
+        <li>Enerji: <span class="key-formula">NAD⁺ (bakteri)</span> veya <span class="key-formula">ATP (ökaryot)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.9 Prokaryot vs Ökaryot Replikasyonu</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Özellik</th><th>Prokaryot</th><th>Ökaryot</th></tr></thead>
+        <tbody>
+          <tr><td>Orijin sayısı</td><td>1 (OriC)</td><td>10.000–100.000</td></tr>
+          <tr><td>Hız</td><td>1000 nt/sn</td><td>50 nt/sn</td></tr>
+          <tr><td>Süre</td><td>~40 dk</td><td>~60 dk (paralel)</td></tr>
+          <tr><td>Kromozom</td><td>Dairesel</td><td>Lineer</td></tr>
+          <tr><td>Nükleozom</td><td>YOK</td><td>VAR</td></tr>
+          <tr><td>Polimeraz çeşidi</td><td>3 tip</td><td>15+ tip</td></tr>
+          <tr><td>Hücre döngüsü</td><td>Her zaman</td><td>Sadece S fazı</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.10 Ökaryot DNA Polimerazları</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Polimeraz</th><th>Yer</th><th>Görev</th><th>Proofreading</th></tr></thead>
+        <tbody>
+          <tr><td><strong>α (alfa)</strong></td><td>Çekirdek</td><td>Primer sentezi + ilk ~20 nt</td><td>YOK</td></tr>
+          <tr><td><strong>δ (delta)</strong></td><td>Çekirdek</td><td>Lagging zincir (PCNA ile)</td><td>VAR</td></tr>
+          <tr><td><strong>ε (epsilon)</strong></td><td>Çekirdek</td><td>Leading zincir</td><td>VAR</td></tr>
+          <tr><td><strong>β (beta)</strong></td><td>Çekirdek</td><td>DNA TAMİRİ (eksizyon)</td><td>YOK</td></tr>
+          <tr><td><strong>γ (gama)</strong></td><td>Mitokondri</td><td>mtDNA replikasyonu</td><td>VAR</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>1.11 Telomer Problemi ve Telomeraz</h3>
+    <div class="info-box warning">
+      <div class="box-title">⚠️ Problem</div>
+      <p>Lineer DNA'da lagging zincirin en ucundaki son Okazaki fragmanının primeri kaldırılınca boşluk doldurulamaz (3'-OH yok). <strong>Her replikasyonda DNA kısalır!</strong></p>
+    </div>
+    <h4>Çözüm: Telomerler</h4>
+    <ul>
+      <li>Kromozom uçlarına tekrar eden kısa sekanslar eklenir</li>
+      <li>İnsan telomeri: <span class="key-formula">TTAGGG</span> (100–1500 tekrar)</li>
+      <li>Kodlama yapmaz → sadece tampon görevi</li>
+    </ul>
+    <h4>Telomeraz Enzimi</h4>
+    <ul>
+      <li>Bir <strong>ters transkriptaz</strong> → RNA şablon kullanarak DNA yazar</li>
+      <li>Yapısında: Telomeraz RNA (şablon) + Katalitik alt ünite + Yardımcı proteinler</li>
+      <li>Aktif olduğu hücreler: Germ hücreleri, embriyonik kök hücreler, <mark>kanser hücreleri ← çok önemli!</mark>, bağışıklık hücreleri</li>
+      <li><strong>Normal vücut hücrelerinde aktif değil</strong> → yaşlanma</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 2: TRANSKRİPSİYON ===================== -->
+<div class="section" id="bolum2">
+  <div class="section-header">
+    <div class="section-number sec-color-2">2</div>
+    <h2>Transkripsiyon</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>2.1 Genel Bakış</h3>
+    <p>DNA bilgisini RNA'ya aktarma işlemi. Sadece <strong>bir zincir şablon</strong> olarak kullanılır (ama farklı genler için farklı zincir olabilir).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>2.2 RNA Polimeraz</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-blue);">Prokaryot</h5>
+        <ul>
+          <li><strong>Tek tip</strong> RNA polimeraz</li>
+          <li>Core enzim: α₂ββ'ω (~480 kDa)</li>
+          <li>Holoenzim: Core + σ (sigma) faktörü</li>
+          <li>Sigma → promotora özgül bağlanma sağlar, sonra ayrılır</li>
+          <li>İçinde helikaz aktivitesi var</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-purple);">Ökaryot</h5>
+        <ul>
+          <li><strong>3 farklı</strong> RNA polimeraz:</li>
+          <li>RNA pol I → pre-rRNA (45S = 18S+5.8S+28S)</li>
+          <li>RNA pol II → pre-mRNA + snRNA + microRNA</li>
+          <li>RNA pol III → tRNA + 5S rRNA</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>E. coli Sigma Faktörleri</h4>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Sigma</th><th>Görev</th></tr></thead>
+        <tbody>
+          <tr><td>σ⁷⁰</td><td>Housekeeping — normal büyüme genleri</td></tr>
+          <tr><td>σ⁵⁴</td><td>Azot kısıtlaması</td></tr>
+          <tr><td>σ³⁸</td><td>Starvation / durgun faz</td></tr>
+          <tr><td>σ³²</td><td>Isı şoku</td></tr>
+          <tr><td>σ²⁸</td><td>Flagella</td></tr>
+          <tr><td>σ²⁴</td><td>Aşırı ısı stresi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.3 Promotor Bölgesi (Prokaryot - σ⁷⁰)</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Bölge</th><th>Sekans</th><th>Konum</th><th>Fonksiyon</th></tr></thead>
+        <tbody>
+          <tr><td>Startpoint</td><td>Genellikle A (pürin)</td><td>+1</td><td>Transkripsiyon başlangıcı</td></tr>
+          <tr><td>Pribnow kutusu</td><td><span class="key-formula">TATAAT</span></td><td>-10</td><td>RNA pol bağlanma</td></tr>
+          <tr><td>-35 sekansı</td><td><span class="key-formula">TTGACA</span></td><td>-35</td><td>RNA pol tanıma</td></tr>
+          <tr><td>Ara mesafe</td><td>—</td><td>-10 ile -35 arası</td><td>16–18 bp olmalı (kritik!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.4 Transkripsiyon Aşamaları</h3>
+    <h4>1. İnisiasyon</h4>
+    <ul>
+      <li>Holoenzim → önce -35'e zayıf bağlanır → sonra -10'a sıkı bağlanır → ~17 bp DNA açılır</li>
+      <li>Sigma faktörü ilk sentezden sonra ayrılır → core enzim devam eder</li>
+    </ul>
+    <h4>2. Elongasyon</h4>
+    <ul>
+      <li>Şablon zincir <span class="key-formula">3'→5'</span> okunur, RNA <span class="key-formula">5'→3'</span> sentezlenir</li>
+      <li>E. coli hızı: ~40 nt/sn | ~28–35 bp açık tutulur | RNA-DNA hibridi: ~9–12 bp</li>
+    </ul>
+    <h4>3. Terminasyon</h4>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-cyan);">Rho-bağımsız (intrinsik)</h5>
+        <ul>
+          <li>GC-zengin bölge → RNA'da <strong>saç tokası</strong> (hairpin) oluşur</li>
+          <li>Arkasından UUUU dizisi</li>
+          <li>Zayıf A-U bağları → RNA pol ayrılır</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-amber);">Rho-bağımlı</h5>
+        <ul>
+          <li>Rho: 6 alt üniteli <strong>homohekzamer</strong></li>
+          <li>mRNA'nın RUT bölgesine (sitozin-zengin) bağlanır</li>
+          <li>5'→3' yönde kayar → RNA pol'ü yakalar</li>
+          <li>RNA-DNA hibridini helikaz ile ayırır</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.5 mRNA İşlenmesi (Ökaryot)</h3>
+
+    <div class="enzyme-card">
+      <h5>1️⃣ 5' Cap Yapısı</h5>
+      <ul>
+        <li><span class="key-formula">7-metil guanozin (m7G)</span> → 5'-5' fosfodiester bağıyla eklenir</li>
+        <li>Enzim: <strong>Guaniltransferaz</strong></li>
+        <li>Görevleri: Nükleaz koruması, çekirdek→sitoplazma taşıma, ribozom bağlanma</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>2️⃣ Poly-A Kuyruğu</h5>
+      <ul>
+        <li>Sinyal: <span class="key-formula">AAUAAA</span> → ~20 baz aşağısında kesilir</li>
+        <li><strong>Poly-A polimeraz (PAP)</strong> → 50–250 adenozin ekler (şablon gerektirmez)</li>
+        <li>Görevleri: Degradasyondan koruma, nükleer transport, translasyon başlatma</li>
+      </ul>
+    </div>
+
+    <div class="enzyme-card">
+      <h5>3️⃣ RNA Splicing (İntron Çıkarma)</h5>
+      <ul>
+        <li><strong>GT-AG kuralı:</strong> İntronlar 5' ucunda GU ile başlar, 3' ucunda AG ile biter</li>
+        <li><strong>Spliceosome:</strong> 5 snRNP (U1, U2, U4/U6, U5) + diğer faktörler</li>
+        <li>U1 → 5' splice site | U2 → branch point | İntron <strong>lariat</strong> şeklinde salınır</li>
+        <li><strong>Alternatif splicing:</strong> 1 gen → birden fazla protein (İnsan: 26.000 gen → ~100.000 protein)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.6 RNA Çeşitleri</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>RNA Türü</th><th>Sentezleyen</th><th>Görev</th><th>Yüzde</th></tr></thead>
+        <tbody>
+          <tr><td>mRNA</td><td>RNA pol II</td><td>Protein kodu taşır</td><td>&lt;%1</td></tr>
+          <tr><td>rRNA</td><td>RNA pol I (45S), pol III (5S)</td><td>Ribozom bileşeni</td><td>~%95</td></tr>
+          <tr><td>tRNA</td><td>RNA pol III</td><td>Amino asit taşır</td><td>~%5</td></tr>
+          <tr><td>snRNA</td><td>RNA pol II</td><td>Splicing'de görev</td><td>az</td></tr>
+          <tr><td>snoRNA</td><td>—</td><td>rRNA modifikasyonu</td><td>az</td></tr>
+          <tr><td>microRNA</td><td>RNA pol II</td><td>Gen düzenleme</td><td>az</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 3: TRANSLASİYON ===================== -->
+<div class="section" id="bolum3">
+  <div class="section-header">
+    <div class="section-number sec-color-3">3</div>
+    <h2>Translasyon (Protein Sentezi)</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>3.1 Genetik Kod</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Özellik</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Triplet</strong></td><td>Her 3 nükleotid = 1 kodon = 1 amino asit</td></tr>
+          <tr><td><strong>Virgülsüz</strong></td><td>Kesintisiz okunur, atlama yok</td></tr>
+          <tr><td><strong>Örtüşmez</strong></td><td>Her nükleotid sadece 1 kodonda</td></tr>
+          <tr><td><strong>Dejenere</strong></td><td>18/20 amino asitin birden fazla kodonu var (Met ve Trp hariç)</td></tr>
+          <tr><td><strong>Neredeyse evrensel</strong></td><td>Tüm canlılarda aynı (bazı istisnalar)</td></tr>
+          <tr><td><strong>Start</strong></td><td><span class="key-formula">AUG</span> (Metiyonin)</td></tr>
+          <tr><td><strong>Stop</strong></td><td><span class="key-formula">UAA, UAG, UGA</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-blue);">64</div><div class="stat-label">Toplam Kodon</div></div>
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-emerald);">61</div><div class="stat-label">AA Kodlayan</div></div>
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-rose);">3</div><div class="stat-label">Stop Kodon</div></div>
+      <div class="stat-card"><div class="stat-value" style="color: var(--accent-amber);">1</div><div class="stat-label">Start Kodon</div></div>
+    </div>
+
+    <div class="info-box note">
+      <div class="box-title">Wobble Hipotezi</div>
+      <p>Antikodon-kodon eşleşmesinde 3. baz daha esnektir. 1 tRNA → birden fazla kodon tanıyabilir. İnozin (I) → U, C veya A ile eşleşebilir.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>3.2 Ribozomlar</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th></th><th>Prokaryot</th><th>Ökaryot</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bütün</strong></td><td>70S</td><td>80S</td></tr>
+          <tr><td><strong>Küçük alt ünite</strong></td><td>30S (16S rRNA + 20 protein)</td><td>40S (18S rRNA + 35 protein)</td></tr>
+          <tr><td><strong>Büyük alt ünite</strong></td><td>50S (23S + 5S rRNA + 34 prt)</td><td>60S (28S + 5.8S + 5S rRNA + 50 prt)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>Ribozomun 4 Bölgesi</h4>
+    <ul>
+      <li><strong>A (Aminoasil):</strong> Yeni gelen aminoasil-tRNA bağlanır</li>
+      <li><strong>P (Peptidil):</strong> Büyüyen polipeptid zincirini taşıyan tRNA</li>
+      <li><strong>E (Exit):</strong> Amino asidi bırakan tRNA çıkar</li>
+      <li><strong>mRNA bağlama bölgesi</strong></li>
+    </ul>
+    <div class="info-box important">
+      <div class="box-title">⚠️ Peptidiltransferaz</div>
+      <p><strong>23S rRNA</strong> tarafından katalizlenir (protein değil!) → Ribozom = <strong>Ribozim</strong>. Peptid bağı oluşumu için harici ATP/GTP gerektirmez.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>3.3 Translasyon Aşamaları (Prokaryot)</h3>
+    <h4>1. İnisiasyon</h4>
+    <ul>
+      <li>30S → mRNA'nın <span class="key-formula">Shine-Dalgarno</span> sekansına bağlanır (AUG'un 5–9 baz yukarısı)</li>
+      <li>fMet-tRNA → P bölgesine girer | 50S katılır → 70S oluşur</li>
+      <li>Başlangıç faktörleri: IF1, IF2, IF3 (IF3 → 50S'in erken bağlanmasını engeller)</li>
+    </ul>
+    <h4>2. Elongasyon (3 adım döngüsü)</h4>
+    <ol>
+      <li><strong>aa-tRNA bağlanması:</strong> EF-Tu + GTP → doğru aa-tRNA'yı A bölgesine getirir</li>
+      <li><strong>Transpeptidilasyon:</strong> P'deki polipeptid → A'daki amino aside peptid bağıyla aktarılır (23S rRNA)</li>
+      <li><strong>Translokasyon:</strong> EF-G + GTP → ribozom 1 kodon kayar, tRNA'lar A→P→E</li>
+    </ol>
+    <h4>3. Terminasyon</h4>
+    <ul>
+      <li>Stop kodonuna (UAA/UAG/UGA) gelinir</li>
+      <li>Release faktörler (RF) A bölgesine girer → polipeptid hidrolizle ayrılır</li>
+      <li>Ribozom parçalanır → tRNA ve mRNA serbest</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 4: GEN REGULASYONU ===================== -->
+<div class="section" id="bolum4">
+  <div class="section-header">
+    <div class="section-number sec-color-4">4</div>
+    <h2>Gen Regülasyonu (Prokaryotik)</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>4.1 Operon Modeli</h3>
+    <p>Operon: Tek bir promotör tarafından kontrol edilen, fonksiyonel olarak ilişkili gen grubu.</p>
+    <div class="key-formula" style="padding: 12px 20px; display: block; text-align: center; margin: 12px 0; font-size: 15px;">
+      [Promotor] → [Operatör] → [Gen1] [Gen2] [Gen3] → [Terminatör]
+    </div>
+    <p>Polisistrionik mRNA üretilir → hepsi birlikte açılır veya kapanır.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>4.2 Lac Operonu (İndüklenebilir – Negatif Kontrol)</h3>
+    <p><strong>3 yapısal gen:</strong> lacZ (β-galaktosidaz), lacY (permeaz), lacA (transasetilaz)</p>
+
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-rose);">Laktoz YOK iken</h5>
+        <ul>
+          <li>Lac repressör → operatöre bağlanır</li>
+          <li>RNA pol bağlanamaz → <strong>KAPALI</strong></li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-emerald);">Laktoz VAR iken</h5>
+        <ul>
+          <li>Laktoz → alolaktoza dönüşür (gerçek indükleyici)</li>
+          <li>Alolaktoz → repressöre bağlanır → konformasyon değişir</li>
+          <li>Repressör operatörden ayrılır → <strong>AÇIK</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>4.3 CAP/CRP – Pozitif Kontrol</h3>
+    <div class="info-box important">
+      <div class="box-title">⚠️ Soru: Hem laktoz hem glikoz varsa?</div>
+      <p>Bakteri <strong>glikozu tercih eder!</strong> (Katabolit baskılama)</p>
+    </div>
+    <ul>
+      <li>Glikoz yüksek → cAMP düşük → CRP inaktif → RNA pol promotora etkin bağlanamaz → <strong>zayıf</strong></li>
+      <li>Glikoz düşük → cAMP yüksek → CRP-cAMP aktif → promotora bağlanır → <strong>güçlü transkripsiyon</strong></li>
+    </ul>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Koşul</th><th>Repressör</th><th>CAP</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr><td>Glikoz ✅ Laktoz ❌</td><td>Aktif (bağlı)</td><td>İnaktif</td><td style="color: var(--accent-rose);"><strong>KAPALI</strong></td></tr>
+          <tr><td>Glikoz ❌ Laktoz ✅</td><td>İnaktif (ayrılmış)</td><td>Aktif</td><td style="color: var(--accent-emerald);"><strong>MAKSİMUM AÇIK</strong></td></tr>
+          <tr><td>Glikoz ✅ Laktoz ✅</td><td>İnaktif</td><td>İnaktif</td><td style="color: var(--accent-amber);"><strong>Zayıf</strong></td></tr>
+          <tr><td>Glikoz ❌ Laktoz ❌</td><td>Aktif (bağlı)</td><td>Aktif</td><td style="color: var(--accent-rose);"><strong>KAPALI</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>4.4 Trp Operonu (Baskılanabilir – Negatif Kontrol)</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-emerald);">Trp YOK iken</h5>
+        <ul>
+          <li>Aporepressör inaktif → operatöre bağlanamaz</li>
+          <li>Transkripsiyon <strong>AÇIK</strong> → Trp sentezi yapılır</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-rose);">Trp VAR iken</h5>
+        <ul>
+          <li>Trp (korepressör) → aporepressöre bağlanır → aktif repressör</li>
+          <li>Aktif repressör → operatöre bağlanır → <strong>KAPALI</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box note">
+      <div class="box-title">Fark</div>
+      <p><strong>Lac:</strong> İndükleyici repressörü <em>deaktive</em> eder | <strong>Trp:</strong> Korepressör repressörü <em>aktive</em> eder</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>4.5 Attenüasyon</h3>
+    <ul>
+      <li>trpE geninden önce 162 bp lider sekans (trpL) — 4 bölge</li>
+      <li><strong>3-4 hairpin</strong> = Terminatör (transkripsiyon biter)</li>
+      <li><strong>2-3 hairpin</strong> = Antiterminatör (transkripsiyon devam)</li>
+      <li>Trp YÜKSEKken → ribozom durmaz → 3-4 oluşur → <strong>STOP</strong></li>
+      <li>Trp DÜŞÜKken → ribozom Trp kodonlarında bekler → 2-3 oluşur → <strong>DEVAM</strong></li>
+    </ul>
+    <div class="info-box important">
+      <div class="box-title">⚠️ Anahtar Kavram</div>
+      <p>Attenüasyon sadece <strong>prokaryotlarda</strong> mümkün! Çünkü transkripsiyon ve translasyon eşzamanlı olmalı.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 5: PTM ===================== -->
+<div class="section" id="bolum5">
+  <div class="section-header">
+    <div class="section-number sec-color-5">5</div>
+    <h2>Protein Olgunlaşması (PTM)</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>5.1 Protein Katlanması & Chaperonlar</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-blue);">I. Chaperonlar (Hsp70)</h5>
+        <ul>
+          <li>Kısa hidrofobik segmentlere bağlanır (~7 aa)</li>
+          <li>ATP hidrolizi ile serbest bırakır</li>
+          <li>Doğru katlanırsa → serbest, yanlışsa → tekrar veya yıkım</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-purple);">II. Chaperonin (Hsp60)</h5>
+        <ul>
+          <li>GroEL/GroES (E. coli) — silindir yapı</li>
+          <li>Yanlış katlanmış protein içeri alınır → izole ortamda katlanır</li>
+          <li>ATP gerektirir</li>
+        </ul>
+      </div>
+    </div>
+    <h4>Katlanma Yardımcı Enzimleri</h4>
+    <ul>
+      <li><strong>PDI (Protein Disülfit İzomeraz):</strong> Cys-Cys arası S-S bağları oluşturur/kırar</li>
+      <li><strong>Peptidil-Prolil İzomeraz:</strong> Prolin cis→trans dönüşümünü hızlandırır</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>5.2–5.10 PTM Türleri Özet</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>PTM Türü</th><th>Ne Eklenir?</th><th>Nereye?</th><th>Önemli Detay</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Proteoliz</strong></td><td>—</td><td>N-terminal Met kesilir</td><td>İnsülin: preproinsulin→proinsulin→insulin</td></tr>
+          <tr><td><strong>Glikosilasyon</strong></td><td>Karbonhidrat</td><td>N-bağlı: Asn / O-bağlı: Ser, Thr</td><td>Dolichol fosfat taşıyıcı, ER+Golgi</td></tr>
+          <tr><td><strong>Lipidleme</strong></td><td>Yağ asidi</td><td>Gly (miristoil), Cys (farnesil, palmitoil)</td><td>Ras→prenilasyon→kanser bağlantısı</td></tr>
+          <tr><td><strong>Fosforilasyon</strong></td><td>Fosfat (PO₄)</td><td>Ser, Thr, Tyr (-OH)</td><td>En yaygın PTM (>%30), kinaz/fosfataz</td></tr>
+          <tr><td><strong>Asetilasyon</strong></td><td>Asetil grubu</td><td>Lys</td><td>HAT ekler→transkrip↑ / HDAC çıkarır→transkrip↓</td></tr>
+          <tr><td><strong>Metilasyon</strong></td><td>Metil (-CH₃)</td><td>Lys, Arg (histonlar)</td><td>H3K4me3→aktivasyon</td></tr>
+          <tr><td><strong>Hidroksillasyon</strong></td><td>-OH</td><td>Pro, Lys</td><td>Kolajen stabilitesi için kritik</td></tr>
+          <tr><td><strong>Sumoilasyon</strong></td><td>SUMO proteini</td><td>Lys</td><td>TF lokalizasyonu düzenler</td></tr>
+          <tr><td><strong>Ubikitinasyon</strong></td><td>Ubikitin</td><td>Lys</td><td>E1→E2→E3→26S proteazom→yıkım</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box important">
+      <div class="box-title">⚠️ Ubikitin-Proteazom Yolu</div>
+      <p>E1 (aktive edici) → E2 (konjuge edici) → <strong>E3 (ligaz — substrat seçimi BURADA)</strong> → Poli-Ub-Protein → 26S Proteazom → Peptidler + Serbest Ub</p>
+      <p>Lys48 bağlantısı → proteazom hedefleme | Lys63 → endositoz, DNA tamiri</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 6: DNA TAMİR ===================== -->
+<div class="section" id="bolum6">
+  <div class="section-header">
+    <div class="section-number sec-color-6">6</div>
+    <h2>DNA Tamir Mekanizmaları</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>6.1 DNA'ya Zarar Veren Etkenler</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Hasar Türü</th><th>Neden</th></tr></thead>
+        <tbody>
+          <tr><td>Pirimidin dimerleri</td><td>UV ışığı (timin-timin)</td></tr>
+          <tr><td>Baz modifikasyonları</td><td>Alkilleyici ajanlar, oksidanlar</td></tr>
+          <tr><td>Baz kaybı (AP bölgesi)</td><td>Asit, ısı, UV → depürinasyon</td></tr>
+          <tr><td>Sitozin → Ürasil</td><td>Deaminasyon</td></tr>
+          <tr><td>Tek zincir kırığı</td><td>İyonizan radyasyon, serbest radikaller</td></tr>
+          <tr><td>Çift zincir kırığı</td><td>X ışını, kimyasal ajanlar</td></tr>
+          <tr><td>Yanlış baz</td><td>Replikasyon hatası</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>6.2 Tamir Mekanizmaları Özet</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Mekanizma</th><th>Ne Tamir Eder?</th><th>Anahtar Enzim/Protein</th><th>Özellik</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fotoreaktivasyon</strong></td><td>T-T dimerleri</td><td>Fotolyaz</td><td>Işığa bağımlı, insanda YOK</td></tr>
+          <tr><td><strong>MGMT (Direkt)</strong></td><td>O6-metilguanin</td><td>MGMT</td><td>İntihar enzim (tek kullanımlık)</td></tr>
+          <tr><td><strong>BER</strong></td><td>Küçük, sarmal bozmayan</td><td>DNA glikolaz → AP endonükleaz</td><td>Ürasil-N-glikolaz: C→U tamiri</td></tr>
+          <tr><td><strong>NER</strong></td><td>Büyük, sarmalı bozan</td><td>Ekzinükleaz (~12 nt parça çıkar)</td><td>Bozukluk: <mark>Xeroderma pigmentosum</mark></td></tr>
+          <tr><td><strong>MMR</strong></td><td>Replikasyon hataları</td><td>MutS→MutL→MutH</td><td>DAM metilasyonu ile yeni/eski ayırımı</td></tr>
+          <tr><td><strong>HR</strong></td><td>Çift zincir kırığı</td><td>BRCA1, BRCA2</td><td>S/G2 fazı, hatasız</td></tr>
+          <tr><td><strong>NHEJ</strong></td><td>Çift zincir kırığı</td><td>Ku70/80</td><td>G1 fazı, hızlı ama hatalı</td></tr>
+          <tr><td><strong>SOS Yanıtı</strong></td><td>Son çare</td><td>RecA*, Pol V, LexA</td><td>Hata yapar! Mutasyon birikir</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box note">
+      <div class="box-title">📝 BER vs NER</div>
+      <p><strong>BER</strong> = Küçük hasar, her hasar için farklı glikolaz gerekir<br>
+      <strong>NER</strong> = Büyük hasar, tek mekanizma her tip büyük hasar için çalışır (avantaj!)</p>
+    </div>
+
+    <div class="info-box warning">
+      <div class="box-title">🔴 SOS Yanıtı</div>
+      <p>DNA hasarı → ssDNA → RecA* → LexA otoproteolizi → SOS genleri açılır → Pol V (UmuD'C) → translesyon sentez → <strong>rastgele baz ekler → mutasyon!</strong><br>
+      Avantaj: Hücre ölmez | Dezavantaj: Kanser riski artar</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BÖLÜM 7: MERKEZİ DOGMA ===================== -->
+<div class="section" id="bolum7">
+  <div class="section-header">
+    <div class="section-number sec-color-7">7</div>
+    <h2>Merkezi Dogma ve İstisnalar</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>7.1 Merkezi Dogma</h3>
+    <div class="central-dogma-flow">
+      <div class="dogma-step dna"><div class="mol">DNA</div><div class="label">Replikasyon ↺</div></div>
+      <div class="dogma-arrow">→</div>
+      <div class="dogma-step rna"><div class="mol">RNA</div><div class="label">Transkripsiyon</div></div>
+      <div class="dogma-arrow">→</div>
+      <div class="dogma-step protein"><div class="mol">Protein</div><div class="label">Translasyon</div></div>
+    </div>
+    <p style="text-align: center; color: var(--text-muted);">Tüm üç süreç Watson-Crick baz eşleşmesine dayanır.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>7.2 İstisnalar</h3>
+    <div class="comparison-grid">
+      <div class="compare-card">
+        <h5 style="color: var(--accent-rose);">🦠 Retrovirus (HIV)</h5>
+        <ul>
+          <li>RNA → DNA (Ters transkripsiyon)</li>
+          <li><strong>Ters transkriptaz (RT)</strong>: 3 aktivite</li>
+          <li>DNA kopya → kromozoma entegre → provirus</li>
+          <li>AZT → RT'yi inhibe eder → AIDS tedavisi</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-amber);">🧬 Retrotranspozonlar</h5>
+        <ul>
+          <li>Retrovirüslerle akraba</li>
+          <li>Genomdan RNA → RNA'dan DNA → yeni konuma entegre</li>
+          <li>RNA → DNA bilgi akışı</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h5 style="color: var(--accent-purple);">🧪 Prionlar</h5>
+        <ul>
+          <li><strong>Nükleik asit yok!</strong> Protein bilgi aktarımı</li>
+          <li>PrP<sup>C</sup> (normal, α-sarmal) → PrP<sup>SC</sup> (infeksiyöz, β-yapı)</li>
+          <li>BSE (Deli Dana), Creutzfeldt-Jakob</li>
+          <li>Merkezi dogmayı ihlal eder</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MANTIK SORULARI ===================== -->
+<div class="section" id="mantik">
+  <div class="section-header">
+    <div class="section-number" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🧠</div>
+    <h2>Mantık Soruları</h2>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S1</div>
+      <div class="q-text">Neden DNA sentezi 5'→3' yönünde, proofreading ise 3'→5' yönünde olmak zorunda?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p>Zincir 5'→3' yönünde büyür, enerji yeni gelen nükleotidin trifosfatından gelir. Eğer proofreading 5'→3' olsaydı, yanlış bazı 5' ucundan kesmek gerekir → 5' fosfat yok olur → sonraki nükleotid bağlanamaz → zincir uzayamaz.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S2</div>
+      <div class="q-text">Hem laktoz hem glikoz varsa lac operonu ne yapar?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p>Zayıf çalışır. Laktoz → repressör inaktif → operatör açık. AMA glikoz da var → cAMP düşük → CAP inaktif → RNA pol promotora verimli bağlanamaz. Kısmi transkripsiyon ama çok düşük düzeyde.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S3</div>
+      <div class="q-text">Neden ökaryotlarda polisistrionik mRNA yoktur?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p>Ökaryotlarda ribozom mRNA'ya 5' cap'ten başlar ve scanning yaparak ilk AUG'u bulur. Sadece 1 cap = sadece 1 başlangıç noktası. Prokaryotlarda Shine-Dalgarno sekansı birden fazla olabilir → çoklu başlangıç.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S4</div>
+      <div class="q-text">Attenüasyon neden sadece prokaryotlarda çalışır?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p>Transkripsiyon ve translasyonun eşzamanlı olması gerekir. Prokaryotlarda çekirdek zarı yok → mümkün. Ökaryotlarda transkripsiyon çekirdekte, translasyon sitoplazmada → eşzamanlı olamaz.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S5</div>
+      <div class="q-text">E. coli'ye ekstra DnaC içeren plazmid verilirse replikasyon hızı artar mı?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p><strong>Hayır.</strong> Replikasyon başlama hızı DnaA:OriC oranına bağlıdır. DnaC sadece DnaB'yi taşır ve ayrılır. AMA ekstra OriC içeren plazmid → OriC artar → DnaA:OriC düşer → hız azalır.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header">
+      <div class="q-number">S6</div>
+      <div class="q-text">Neden kanser hücrelerinde telomeraz aktif?</div>
+    </div>
+    <div class="q-answer" style="display:none;">
+      <div class="answer-label">✅ Cevap</div>
+      <p>Normal hücreler her bölünmede telomer kısalır → sonunda apoptoz. Kanser hücreleri ölümsüzlük için telomerazı aktive eder → telomerler kısalmaz → sınırsız bölünme.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+</div>
+
+<!-- ===================== SÖZLÜK ===================== -->
+<div class="section" id="sozluk">
+  <div class="section-header">
+    <div class="section-number" style="background: linear-gradient(135deg, #06b6d4, #10b981);">📖</div>
+    <h2>Terim Sözlüğü</h2>
+  </div>
+
+  <input type="text" class="glossary-search" id="glossarySearch" placeholder="🔍 Terim ara... (ör: helikaz, primer, operon)" oninput="filterGlossary()">
+
+  <div class="table-wrapper" id="glossaryTable">
+    <table>
+      <thead><tr><th>Türkçe</th><th>İngilizce</th></tr></thead>
+      <tbody id="glossaryBody">
+        <tr><td>DNA Replikasyonu</td><td>DNA Replication</td></tr>
+        <tr><td>Yarı-konservatif</td><td>Semi-conservative</td></tr>
+        <tr><td>Replikasyon orijini</td><td>Origin of replication</td></tr>
+        <tr><td>Replikasyon çatalı</td><td>Replication fork</td></tr>
+        <tr><td>Öncü zincir</td><td>Leading strand</td></tr>
+        <tr><td>Gecikmiş zincir</td><td>Lagging strand</td></tr>
+        <tr><td>Okazaki fragmanı</td><td>Okazaki fragment</td></tr>
+        <tr><td>RNA primeri</td><td>RNA primer</td></tr>
+        <tr><td>Primaz</td><td>Primase</td></tr>
+        <tr><td>Helikaz</td><td>Helicase</td></tr>
+        <tr><td>Tek zincir bağlayıcı protein</td><td>Single-strand binding protein (SSBP)</td></tr>
+        <tr><td>Topoisomeraz</td><td>Topoisomerase</td></tr>
+        <tr><td>DNA giraz</td><td>DNA gyrase</td></tr>
+        <tr><td>Süpersarmal</td><td>Supercoil</td></tr>
+        <tr><td>DNA ligaz</td><td>DNA ligase</td></tr>
+        <tr><td>Klenow fragmenti</td><td>Klenow fragment</td></tr>
+        <tr><td>Prosesivite</td><td>Processivity</td></tr>
+        <tr><td>Kayar kıskaç</td><td>Sliding clamp</td></tr>
+        <tr><td>Telomer</td><td>Telomere</td></tr>
+        <tr><td>Telomeraz</td><td>Telomerase</td></tr>
+        <tr><td>Ters transkriptaz</td><td>Reverse transcriptase</td></tr>
+        <tr><td>Transkripsiyon</td><td>Transcription</td></tr>
+        <tr><td>RNA polimeraz</td><td>RNA polymerase (RNAP)</td></tr>
+        <tr><td>Şablon zincir</td><td>Template strand</td></tr>
+        <tr><td>Kodlayan zincir</td><td>Coding strand</td></tr>
+        <tr><td>Promotor</td><td>Promoter</td></tr>
+        <tr><td>Pribnow kutusu</td><td>Pribnow box / TATA box</td></tr>
+        <tr><td>Sigma faktörü</td><td>Sigma factor (σ)</td></tr>
+        <tr><td>Holoenzim</td><td>Holoenzyme</td></tr>
+        <tr><td>Saç tokası yapısı</td><td>Hairpin / Stem-loop</td></tr>
+        <tr><td>Rho faktörü</td><td>Rho factor (ρ)</td></tr>
+        <tr><td>5' Cap yapısı</td><td>5' Cap structure</td></tr>
+        <tr><td>Poli-A kuyruğu</td><td>Poly-A tail</td></tr>
+        <tr><td>Ekzon</td><td>Exon</td></tr>
+        <tr><td>İntron</td><td>Intron</td></tr>
+        <tr><td>Spliceosom</td><td>Spliceosome</td></tr>
+        <tr><td>Alternatif splicing</td><td>Alternative splicing</td></tr>
+        <tr><td>Translasyon</td><td>Translation</td></tr>
+        <tr><td>Genetik kod</td><td>Genetic code</td></tr>
+        <tr><td>Kodon</td><td>Codon</td></tr>
+        <tr><td>Antikodon</td><td>Anticodon</td></tr>
+        <tr><td>Başlangıç kodonu</td><td>Start codon (AUG)</td></tr>
+        <tr><td>Dur kodonu</td><td>Stop codon (UAA, UAG, UGA)</td></tr>
+        <tr><td>Wobble hipotezi</td><td>Wobble hypothesis</td></tr>
+        <tr><td>Ribozom</td><td>Ribosome</td></tr>
+        <tr><td>A bölgesi</td><td>Aminoacyl site (A site)</td></tr>
+        <tr><td>P bölgesi</td><td>Peptidyl site (P site)</td></tr>
+        <tr><td>E bölgesi</td><td>Exit site (E site)</td></tr>
+        <tr><td>Peptidiltransferaz</td><td>Peptidyl transferase</td></tr>
+        <tr><td>Aminoasil-tRNA sentetaz</td><td>Aminoacyl-tRNA synthetase</td></tr>
+        <tr><td>Shine-Dalgarno sekansı</td><td>Shine-Dalgarno sequence</td></tr>
+        <tr><td>Operon</td><td>Operon</td></tr>
+        <tr><td>Repressör protein</td><td>Repressor protein</td></tr>
+        <tr><td>İndükleyici</td><td>Inducer</td></tr>
+        <tr><td>Korepressör</td><td>Corepressor</td></tr>
+        <tr><td>Katabolit baskılama</td><td>Catabolite repression</td></tr>
+        <tr><td>Attenüasyon</td><td>Attenuation</td></tr>
+        <tr><td>Riboswitch</td><td>Riboswitch</td></tr>
+        <tr><td>Moleküler şaperon</td><td>Molecular chaperone</td></tr>
+        <tr><td>Glikosilasyon</td><td>Glycosylation</td></tr>
+        <tr><td>Fosforilasyon</td><td>Phosphorylation</td></tr>
+        <tr><td>Ubikitin</td><td>Ubiquitin</td></tr>
+        <tr><td>Proteazom</td><td>Proteasome</td></tr>
+        <tr><td>DNA tamiri</td><td>DNA repair</td></tr>
+        <tr><td>Baz eksizyon tamiri</td><td>Base excision repair (BER)</td></tr>
+        <tr><td>Nükleotid eksizyon tamiri</td><td>Nucleotide excision repair (NER)</td></tr>
+        <tr><td>Uyumsuzluk tamiri</td><td>Mismatch repair (MMR)</td></tr>
+        <tr><td>Homolog rekombinasyon</td><td>Homologous recombination (HR)</td></tr>
+        <tr><td>SOS yanıtı</td><td>SOS response</td></tr>
+        <tr><td>Merkezi Dogma</td><td>Central Dogma</td></tr>
+        <tr><td>Prion</td><td>Prion</td></tr>
+        <tr><td>Retrovirus</td><td>Retrovirus</td></tr>
+        <tr><td>Ribozim</td><td>Ribozyme</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== HASTALIK-GEN İLİŞKİLERİ ===================== -->
+<div class="section">
+  <div class="subsection">
+    <h3>🏥 Hastalık – Gen İlişkileri (Sınavda Çıkabilir)</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Hastalık</th><th>İngilizce</th><th>İlgili Gen/Protein</th></tr></thead>
+        <tbody>
+          <tr><td>Werner sendromu</td><td>Werner syndrome</td><td>Helikaz defekti</td></tr>
+          <tr><td>Bloom sendromu</td><td>Bloom syndrome</td><td>Helikaz defekti</td></tr>
+          <tr><td>Xeroderma pigmentosum</td><td>Xeroderma pigmentosum</td><td><mark>NER defekti</mark></td></tr>
+          <tr><td>Herediter kolon kanseri</td><td>HNPCC / Lynch</td><td><mark>MMR defekti</mark></td></tr>
+          <tr><td>Orak hücre anemisi</td><td>Sickle cell anemia</td><td>Hemoglobin</td></tr>
+          <tr><td>Deli Dana</td><td>BSE</td><td>Prion (PrP<sup>SC</sup>)</td></tr>
+          <tr><td>AIDS</td><td>AIDS</td><td>HIV / RT hedefi</td></tr>
+          <tr><td>Alzheimer</td><td>Alzheimer's</td><td>β-amiloid</td></tr>
+          <tr><td>Parkinson</td><td>Parkinson's</td><td>α-sinüklein</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SINAV SORULARI ===================== -->
+<div class="section" id="sinav">
+  <div class="section-header">
+    <div class="section-number" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">📋</div>
+    <h2>Sınav Soruları & Çözümler</h2>
+  </div>
+
+  <p style="color: var(--text-muted); margin-bottom: 24px;">Aşağıdaki sorular geçmiş yıl vize ve final sınavlarından derlenmiştir. "Cevabı Göster" butonuna tıklayarak cevapları açabilirsiniz.</p>
+
+  <button onclick="showAllAnswers()" style="padding: 8px 16px; border-radius: 8px; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: var(--accent-purple); font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 16px; font-family: 'Inter', sans-serif;">📖 Tüm Cevapları Aç</button>
+  <button onclick="hideAllAnswers()" style="padding: 8px 16px; border-radius: 8px; background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.3); color: var(--accent-rose); font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 16px; margin-left: 8px; font-family: 'Inter', sans-serif;">🙈 Tüm Cevapları Kapat</button>
+
+  <!-- Vize 2023 -->
+  <h3 style="color: var(--accent-amber); margin: 24px 0 16px;">═══ VİZE SINAVI 2023 ═══</h3>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q1</div><div class="q-text">DNA zincirindeki kırıkta 3'→5' fosfodiester bağ oluşumunu katalize eden enzim kofaktör olarak ne kullanır?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>DNA Ligaz</strong> → NAD⁺ (bakterilerde) veya ATP (ökaryotlarda) kullanır.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q2</div><div class="q-text">Primer sayısı: leading zincirde kaç, lagging zincirde kaç?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Leading:</strong> 1 primer | <strong>Lagging:</strong> Her Okazaki fragmanı için 1 (çok sayıda)</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q5</div><div class="q-text">Hangi DNA polimeraz 3'→5' yönünde polimerizasyon yapar?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>HİÇBİRİ!</strong> Bu trick soru. Tüm DNA polimerazlar sadece 5'→3' yönünde sentez yapar. 3'→5' aktivite = ekzonükleaz (proofreading), polimerizasyon DEĞİL.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q10</div><div class="q-text">Tek bir genden farklı protein izoformları oluşturan süreç?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Alternatif Splicing.</strong> Aynı pre-mRNA'dan farklı ekzon kombinasyonları → farklı proteinler.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q24</div><div class="q-text">Grup III intronların çıkarılmasını katalize eden kompleks ve yapısı?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Spliceosome</strong> → snRNP'lerden (small nuclear ribonucleoprotein) oluşur. U1, U2, U4, U5, U6 snRNP'leri.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q26</div><div class="q-text">Cap eklenmesinden sorumlu enzim, eklediği yapı ve bağ tipi?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Enzim: <strong>Guaniltransferaz</strong> | Yapı: <strong>7-metilguanozin (m7G)</strong> | Bağ: <strong>5'→5' trifosfat bağı</strong></p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">Q34</div><div class="q-text">snRNA'ları sentezleyen enzim?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>RNA Polimeraz II</strong> (RNA Pol III değil! Pol III → tRNA ve 5S rRNA yapar)</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <!-- Final 2020 -->
+  <h3 style="color: var(--accent-emerald); margin: 32px 0 16px;">═══ FİNAL SINAVI 2020 ═══</h3>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F1</div><div class="q-text">tRNA ile etkileşime girebilen 5 farklı hücresel bileşen?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div>
+    <ol style="font-size: 14px; color: var(--text-secondary);">
+      <li>Aminoasil-tRNA sentetaz</li>
+      <li>mRNA (kodon-antikodon eşleşmesi)</li>
+      <li>Ribozom (A, P, E bölgeleri)</li>
+      <li>Elongasyon faktörleri (EF-Tu)</li>
+      <li>Amino asit (CCA ucuna bağlanır)</li>
+    </ol></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F5</div><div class="q-text">Meselson-Stahl deneyinde hangi teknik kullanıldı?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>CsCl denge yoğunluk gradyanı ultrasantrifüjü.</strong> ¹⁵N-DNA → alt (en ağır), ¹⁵N/¹⁴N hibrit → orta, ¹⁴N-DNA → üst (en hafif).</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F11</div><div class="q-text">Trp operonunda operatörde mutasyon olursa (repressör tanıyamaz)?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Konstitütif ekspresyon</strong> — Trp seviyesine bakılmaksızın sürekli transkripsiyon. Repressör bağlanamaz → RNA pol her zaman okur.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F12</div><div class="q-text">Aynı core RNA polimeraz neden bazı promotörlerde çalışıp diğerlerinde çalışmaz?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Spesifiteyi <strong>sigma (σ) faktörü</strong> belirler. Farklı sigma faktörleri farklı promotor sekanslarını tanır. Aynı core + farklı sigma = farklı gen setleri.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F13</div><div class="q-text">Tip I topoisomeraz neden kromozomları birbirinden ayıramaz?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Tip I sadece <strong>tek zinciri</strong> keser → dsDNA'yı başka bir dsDNA'nın içinden geçiremez. Katenasyon çözümü için <strong>Tip II</strong> (her iki zinciri keser) gerekir.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">F14</div><div class="q-text">Lider peptitte Trp kodonları silinirse — triptofan varlığında transkripsiyon artar mı?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>ARTAR!</strong> Ribozom artık Trp seviyesini hissedemez → antiterminatör (2-3) hairpin oluşur → transkripsiyon devam eder. Attenüasyon bozulur.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <!-- Final 2023 Çoktan Seçmeli -->
+  <h3 style="color: var(--accent-purple); margin: 32px 0 16px;">═══ FİNAL 2023 — Çoktan Seçmeli ═══</h3>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">32</div><div class="q-text">Peptit bağ oluşumu için katalitik aktivite büyük alt ünitede nerede?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>23S rRNA</strong> — ribozom = ribozim. Harici ATP/GTP gerektirmez.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">42</div><div class="q-text">Glikozun tercih edilmesinin arkasındaki mekanizma?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Katabolit baskılama (Catabolite repression).</strong> Glikoz → cAMP düşük → CAP inaktif.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">44</div><div class="q-text">SOS sisteminde LexA ve UmuD'nin bölünmesine aracılık eden?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>RecA</strong> (RecA* = ko-proteaz). ssDNA'ya bağlanır → LexA ve UmuD otoproteolizini katalizler.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">46</div><div class="q-text">Attenuatörde hangi segmentler terminatör halkası oluşturur?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Segment 3-4</strong> → terminatör hairpin. 2-3 → antiterminatör.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">51</div><div class="q-text">Hangi initiation faktörü ribozomun erken birleşmesini engeller?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>IF3</strong> — 30S'e bağlanır, mRNA yüklenene kadar 50S'in katılmasını engeller.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">52</div><div class="q-text">Hangisi karanlıkta tamir mekanizmasıdır?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Hem BER hem NER.</strong> Sadece fotoreaktivasyon ışığa bağımlıdır.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <!-- Vize 2021 -->
+  <h3 style="color: var(--accent-blue); margin: 32px 0 16px;">═══ VİZE SINAVI 2021 ═══</h3>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V1</div><div class="q-text">AUG'nin 5' ucundaki, 16S rRNA ile kompleks oluşturan pürin-zengin sekans?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Shine-Dalgarno sekansı (RBS)</strong> — Konsensüs: AGGAGG. AUG'un 5-9 nt yukarısında, 16S rRNA'nın 3' ucu ile baz eşleşmesi yapar.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V2</div><div class="q-text">Sitozin deaminasyona uğradığında ne oluşur?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Ürasil.</strong> Tamir edilmezse → replikasyonda U-A eşleşir → C:G → T:A mutasyonu. BER sistemi urasil-N-glikolaz ile çıkarır.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V3</div><div class="q-text">dNMP kullanınca neden DNA sentezi olmaz?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>DNA pol → <strong>dNTP</strong> (trifosfat) gerektirir. Enerji, PPi (pirofosfat) kırılmasından gelir. dNMP'de sadece 1 fosfat var → kırılacak yüksek enerjili bağ yok → polimerizasyon olmaz. dNTP = dolu pil, dNMP = boş pil.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V4</div><div class="q-text">RNA polimerazın proofreading aktivitesinin olmaması neden önemli değil?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Her genden <strong>çok sayıda RNA</strong> üretilir → birkaç hatalı kopya tolere edilir. RNA <strong>kısa ömürlü</strong> ve sürekli yenilenir. Genetik kodun dejenerasyonu da bazı hataları tolere eder.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V5</div><div class="q-text">E. coli kromozomunu replike etmek için neden iki farklı DNA polimeraz gerekli?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Pol III</strong> = ana sentez (hızlı, yüksek prosesivite) ama 5'→3' ekzonükleaz YOK → RNA primer sökerken. <strong>Pol I</strong> = 5'→3' ekzonükleaz VAR → primerleri söker + boşluğu doldurur (nick translation). İkisi birlikte zorunlu.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">V6</div><div class="q-text">Test tüpünde DNA sentezi için ne eklemek gerekir? (Şablon, dNTP, polimeraz, tampon var ama sentez olmuyor)</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>PRİMER.</strong> DNA polimeraz de novo sentez yapamaz → mevcut bir 3'-OH ucuna ihtiyaç duyar. Primer bu başlangıç noktasını sağlar.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <!-- Bütünleme 2023 -->
+  <h3 style="color: var(--accent-rose); margin: 32px 0 16px;">═══ BÜTÜNLEME SINAVI 2023 ═══</h3>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B1</div><div class="q-text">5' GAATTCATGGCATTAATTGA 3' → Tamamlayıcı sekans, H bağı ve fosfodiester bağı sayısı?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div>
+      <p><strong>Tamamlayıcı:</strong> 3'-CTTAAGTACCGTAATTAACT-5'</p>
+      <p><strong>H bağı:</strong> G×4(=12) + C×2(=6) + A×7(=14) + T×7(=14) = <strong>~46 H bağı</strong></p>
+      <p><strong>Fosfodiester:</strong> 20 nt × 2 zincir → her zincirde 19 = <strong>38 fosfodiester bağı</strong></p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B2</div><div class="q-text">Poli-A kuyruğu eklenmesi hangi süreçle bağlantılıdır?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Transkripsiyon terminasyonu.</strong> CPSF→AAUAAA tanır→kesilir→PAP adenin ekler→Xrn2 aşağıdaki RNA'yı yıkar→Pol II ayrılır (torpedo modeli).</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B3</div><div class="q-text">Ökaryotik gen neden kendi mRNA'sından çok daha büyük?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Çünkü genler <strong>intron</strong> içerir. Pre-mRNA intron+ekson içerir → splicing ile intronlar çıkarılır → olgun mRNA sadece eksonlar. Bazı intronlar >100.000 bp olabilir.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B4</div><div class="q-text">RNA neden DNA'dan daha az stabil?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p>Ribozda <strong>2'-OH grubu</strong> var → komşu fosfodiester bağına nükleofilik saldırı yapabilir → RNA self-cleavage yapar. DNA'da 2'-H var → reaksiyon olmaz → çok daha stabil.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B5</div><div class="q-text">Kısmi denatüre E. coli DNA'sında neden bazı bölgeler tek, bazıları çift zincir?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>AT-zengin bölgeler</strong> ilk erir (2 H bağı = zayıf) → tek zincir. <strong>GC-zengin bölgeler</strong> direnir (3 H bağı = güçlü) → çift zincir kalır. OriC bölgesi tasarım gereği AT-zengindir.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B6</div><div class="q-text">Bitki mRNA'sı E. coli'de translasyona uğrar mı?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div><p><strong>Verimli olmaz.</strong> Genetik kod evrensel → kodonlar doğru okunur AMA bitki mRNA'sında <strong>Shine-Dalgarno sekansı yok</strong> → E. coli ribozomu AUG'u bulamaz. Ayrıca 5' cap tanınmaz. Biyoteknolojide SD sekansı eklenmeli.</p></div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B7</div><div class="q-text">Prokaryotik DNA sekansında promotor, kalıp zincir, mRNA'nın ilk nükleotidleri?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div>
+      <p><strong>Promotor:</strong> TATAATA bölgesi = Pribnow kutusu (-10)</p>
+      <p><strong>Kalıp zincir:</strong> 3'→5' okunan zincir (RNA pol bunu okur)</p>
+      <p><strong>mRNA:</strong> Kodlayan zincirle aynı (T→U dönüşümü ile). +1'den itibaren okunur.</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <div class="exam-question">
+    <div class="q-header"><div class="q-number">B8</div><div class="q-text">mRNA sekansından polipeptid: SD→AUG-CCC-AAA-UAA → Protein?</div></div>
+    <div class="q-answer" style="display:none;"><div class="answer-label">✅ Cevap</div>
+      <p><strong>Met – Pro – Lys</strong> (3 amino asit). UAA = stop kodon.</p>
+      <p>Start kodon AUG antikodon: 3'-UAC-5'. Toplam 3 tRNA bağlanır (+ RF stop'ta).</p>
+    </div>
+    <button class="toggle-answer" onclick="toggleAnswer(this)">👁️ Cevabı Göster</button>
+  </div>
+
+  <!-- Genel Özet Tablosu -->
+  <h3 style="color: var(--accent-cyan); margin: 32px 0 16px;">📌 Kritik Cevaplar Özet Tablosu</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Soru</th><th>Doğru Cevap</th><th>Anahtar Kavram</th></tr></thead>
+      <tbody>
+        <tr><td>Q32</td><td>23S rRNA</td><td>Peptidiltransferaz = ribozim</td></tr>
+        <tr><td>Q34 (Poli-A)</td><td>AAUAAA→CA→UUUU</td><td>Sıralama önemli</td></tr>
+        <tr><td>Q35 (Rho)</td><td>C-zengin, G-fakir</td><td>rut bölgesi sitozin zengin</td></tr>
+        <tr><td>Q36</td><td>5S rRNA</td><td>Pol III ile ayrı sentezlenir</td></tr>
+        <tr><td>Q42</td><td>Katabolit represyon</td><td>Glikoz→düşük cAMP→CAP inaktif</td></tr>
+        <tr><td>Q44</td><td>RecA</td><td>Ko-proteaz → LexA'yı keser</td></tr>
+        <tr><td>Q45</td><td>Homohekzamer</td><td>Rho = 6 özdeş alt ünite</td></tr>
+        <tr><td>Q46</td><td>Segment 3-4</td><td>Terminatör hairpin</td></tr>
+        <tr><td>Q51</td><td>IF3</td><td>50S erken bağlanmasını engeller</td></tr>
+        <tr><td>Pribnow box</td><td>Ökaryotta YANLIŞ</td><td>Ökaryotta TATA box var</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== SINAV İPUÇLARI ===================== -->
+<div class="section">
+  <div class="subsection">
+    <h3>💡 Son Dakika Sınav İpuçları</h3>
+    <div class="info-box tip">
+      <div class="box-title">Altın Kurallar</div>
+      <ul style="font-size: 14px; color: var(--text-secondary);">
+        <li><strong>Semi-conservative, bidirectional, semi-discontinuous</strong> → replikasyonun 3 temel özelliği</li>
+        <li><strong>5'→3'</strong> → hem DNA hem RNA sentezinin yönü</li>
+        <li><strong>Template strand</strong> okunma yönü: 3'→5'</li>
+        <li>Prokaryot = <strong>1 RNA pol</strong> / Ökaryot = <strong>3 RNA pol</strong> (I, II, III)</li>
+        <li>Negative control = repressör ENGELLER / Positive control = aktivatör UYARIR</li>
+        <li><strong>BER</strong> = küçük hasar, <strong>NER</strong> = büyük hasar, <strong>MMR</strong> = replikasyon hataları</li>
+        <li>DNA ligaz: Bakteri = <strong>NAD⁺</strong>, Ökaryot = <strong>ATP</strong></li>
+        <li>Ribozim örnekleri: <strong>RNase P</strong> (tRNA işleme), <strong>23S rRNA</strong> (peptid bağı)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- ===================== SLAYT EK NOTLARI ===================== -->
+<section id="slayt-ek" class="content-section">
+<h2>📑 Slaytlardan Ek Kritik Notlar</h2>
+<p style="color:var(--accent);font-weight:600;">⚠️ Bu bölüm slaytlarda olup ders notlarında yer almayan veya yeterince vurgulanmayan konuları içerir.</p>
+
+<!-- 1. REPLİKASYON DETAYLARI -->
+<div class="subsection">
+<h3>🔬 1. DNA Replikasyonu — Ek Detaylar</h3>
+
+<h4>📊 Replikon Karşılaştırma Tablosu</h4>
+<table><thead><tr><th>Organizma</th><th># Replikon</th><th>Ort. Replikon Uzunluğu</th><th>Çatal Hızı</th></tr></thead>
+<tbody>
+<tr><td>E. coli</td><td>1</td><td>4200 kb</td><td>50,000 bp/dk</td></tr>
+<tr><td>Maya (S. cerevisiae)</td><td>500</td><td>40 kb</td><td>3,600 bp/dk</td></tr>
+<tr><td>Meyve sineği (D. melanogaster)</td><td>3,500</td><td>40 kb</td><td>2,600 bp/dk</td></tr>
+<tr><td>Kurbağa (X. laevis)</td><td>15,000</td><td>200 kb</td><td>500 bp/dk</td></tr>
+<tr><td>Fare (M. musculus)</td><td>25,000</td><td>150 kb</td><td>2,200 bp/dk</td></tr>
+<tr><td>İnsan (H. sapiens)</td><td>10,000–100,000</td><td>~300 kb</td><td>2,000 bp/dk</td></tr>
+</tbody></table>
+
+<h4>🧩 DNA Polimeraz I — Klenow Fragmanı & Nick Translation</h4>
+<ul>
+<li>DNA Pol I: tek polipeptid zinciri, 928 aa, 109 kDa</li>
+<li>Proteoliz (subtilisin/tripsin) ile iki parçaya ayrılır:
+  <ul>
+    <li><strong>Büyük zincir (Klenow Fragmanı, 68 kDa):</strong> 5'→3' polimerizasyon (C-terminal) + 3'→5' ekzonükleaz proofreading (N-terminal)</li>
+    <li><strong>Küçük zincir:</strong> 5'→3' ekzonükleaz aktivitesi (Nick translation)</li>
+  </ul>
+</li>
+<li><strong>Nick Translation:</strong> DNA'daki nick (serbest 3'OH) noktasında Pol I bağlanır → 5'→3' yönünde nükleotidleri yıkar → aynı anda 5'→3' polimerizasyon ile yeni zincir sentezler → Nick kalır → DNA Ligaz kapatır</li>
+<li>Pol I kullanımları: <em>Primer uzaklaştırma, DNA tamiri, radioaktif dNTP ile DNA etiketleme</em></li>
+</ul>
+
+<h4>⚡ DNA Pol I Neden Ana Replikasyon Enzimi DEĞİL?</h4>
+<ol>
+<li><strong>Çok yavaş:</strong> Saniyede 20 nükleotid (E. coli kromozomunu kopyalamak 5.3 gün sürer!)</li>
+<li><strong>Çok fazla sayıda:</strong> Hücrede 400 molekül (2 replikasyon çatalı için fazla)</li>
+<li><strong>Düşük prosessivite:</strong> 20-50 nükleotid sonra ayrılır</li>
+</ol>
+
+<h4>⚡ DNA Pol III — Kinetik Veriler</h4>
+<ul>
+<li>Boyut: ~900 kDa, en az 10 farklı alt ünite</li>
+<li>Hız: saniyede ~1000 dNTP ekleme</li>
+<li>Prosessivite: >500,000 dNTP (ayrılmadan)</li>
+<li>Doğruluk: Polimerizasyonda 1/10<sup>7</sup> hata → Proofreading ile 1/10<sup>10</sup> hata</li>
+<li><strong>5'→3' ekzonükleaz aktivitesi YOK!!!</strong> (Pol I'den farkı)</li>
+<li>Alt birim yapısı: α + ε + Φ → <em>Core enzim</em>; β alt birimi → <em>Sliding clamp (halka şeklinde dimer)</em></li>
+<li>Holoenzim = Apoenzim (protein) + Koenzim</li>
+<li>Replikasyon çatalında <strong>heterodimer</strong> olarak çalışır</li>
+</ul>
+
+<h4>🔗 DNA Ligaz — Detaylı Mekanizma</h4>
+<ul>
+<li>NAD⁺ veya ATP kullanır (3 basamaklı reaksiyon):
+  <ol>
+    <li>AMP → Lizin kalıntısına transfer (enzimde)</li>
+    <li>AMP → Açık 5' fosfata transfer (geçici pirofosfat)</li>
+    <li>AMP salınır → Fosfodiester bağ oluşur</li>
+  </ol>
+</li>
+<li>E. coli'de NAD⁺ kullanır; Ökaryotlarda ATP kullanır</li>
+</ul>
+
+<h4>🛑 Terminasyon — Tus Proteini & Catenane</h4>
+<ul>
+<li>Ter bölgesi: OriC'nin ~350 kbp karşısında, 20 bp uzunluğunda ter sekansları içerir</li>
+<li>6 adet palindromik olmayan ter sekansı vardır</li>
+<li><strong>Tus proteini:</strong> Ter sekansına bağlanır → Tus-Ter kompleksi oluşturur → DnaB helikazı <em>sadece tek yönde</em> inhibe eder (tek yönlü tuzak)</li>
+<li>Replikasyon tamamlandığında iki dairesel DNA birbirine bağlı kalır → <strong>Catenane yapısı</strong></li>
+<li><strong>Topoisomerase IV</strong> catenane yapısını çözer</li>
+</ul>
+
+<h4>🧬 OriC ve DAM Metilaz Regülasyonu</h4>
+<ul>
+<li>OriC'de <strong>11 adet GATC sekansı</strong> bulunur (palindromik: 5'GATC3' / 3'CTAG5')</li>
+<li><strong>DAM metilaz</strong> enzimi GATC sekansını tanır → Adenine metil grubu ekler</li>
+<li>Sadece <strong>tam metillenmiş OriC</strong> replikasyonu başlatabilir</li>
+<li>Yeni sentezlenen zincir metillenmemiştir → Metilasyon ~10 dakika gecikir</li>
+<li>Replikasyon başlama hızı = <strong>DnaA:OriC oranına</strong> bağlıdır</li>
+</ul>
+
+<h4>🧬 DnaA Başlatma Detayı</h4>
+<ul>
+<li>DnaA proteini: ATPaz ailesi üyesi; ATP-bağlı form AKTİF, ADP-bağlı form İNAKTİF</li>
+<li>~20-40 DnaA proteini (her biri ATP'ye bağlı) → DnaA box sekanslarına bağlanır</li>
+<li><strong>HU ve IHF</strong> (integration host factor) proteinleri de bağlanır → Bölgenin DnaA üzerine katlanmasını sağlar</li>
+<li>13 bp AT-zengin tekrar segmentleri açılır → DnaB/DnaC kompleksinin bağlanması sağlanır</li>
+<li>DnaC: DnaB'nin DNA'ya bağlanmasına yardım eder, sonra ayrılır</li>
+</ul>
+
+<h4>🧬 Primosome Yapısı</h4>
+<ul>
+<li><strong>Primosome = Primaz (DnaG) + Helikaz (DnaB)</strong></li>
+<li>Leading zincir primeri: RNA polimeraz tarafından sentezlenir</li>
+<li>Lagging zincir primeri: Primaz tarafından sentezlenir</li>
+<li>Primaz → DnaB tarafından aktive edilir → 15 nükleotid uzunluğunda RNA primer sentezler</li>
+</ul>
+
+<h4>🏥 Helikaz Hastalıkları</h4>
+<ul>
+<li><strong>Werner Sendromu</strong> ve <strong>Bloom Sendromu:</strong> Helikaz defektinden kaynaklanan kalıtsal hastalıklar</li>
+<li>E. coli'de en az <strong>6 farklı helikaz</strong> bulunur (tamir, konjugasyon vb.)</li>
+<li>DNA replikasyonundaki temel helikaz: <strong>DnaB</strong></li>
+</ul>
+
+<h4>🔧 3'→5' Yönünde Sentez Neden Mümkün Değil?</h4>
+<ul>
+<li>Eğer 3'→5' sentez yapılsaydı, nükleotid trifosfat 5' ucunda olurdu</li>
+<li>5' ucundaki yanlış baz çıkarılırsa → 5' fosfat grupları da elimine olur</li>
+<li>Bu fosfatlar polimeraz için enerji kaynağıdır → Zincir uzayamaz hale gelir!</li>
+<li><strong>Bu yüzden proofreading çalışmaz</strong> → Evrimsel olarak sadece 5'→3' sentez seçilmiştir</li>
+</ul>
+</div>
+
+<!-- 2. ÖKARYOT POLİMERAZ TABLOSU -->
+<div class="subsection">
+<h3>🔬 2. Ökaryotik DNA Polimeraz Enzimleri — Detaylı Tablo</h3>
+<table><thead><tr><th>DNA Pol</th><th>Aktiviteler</th><th>İşlev</th><th>Prokaryotik Karşılık</th></tr></thead>
+<tbody>
+<tr><td><strong>α (Alfa)</strong></td><td>Polimeraz, Primaz; 3'→5' exo YOK!</td><td>Primer sentez & replikasyonu başlatma (~20 nt uzatır); Düşük prosessivite (~100 nt)</td><td>DnaG Primaz</td></tr>
+<tr><td><strong>δ (Delta)</strong></td><td>Polimeraz, 3'→5' exo</td><td>Lagging zincir sentezi (elongasyon); PCNA ile birlikte çalışır</td><td>DNA Pol III</td></tr>
+<tr><td><strong>ε (Epsilon)</strong></td><td>Polimeraz, 3'→5' exo, 5'→3' exo</td><td>Leading zincir sentezi; Yüksek prosessivite; Tamir</td><td>DNA Pol I</td></tr>
+<tr><td><strong>β (Beta)</strong></td><td>Polimeraz; 3'→5' exo YOK</td><td>DNA TAMİRİ (BER, gap-filling); Düşük doğruluk</td><td>—</td></tr>
+<tr><td><strong>γ (Gama)</strong></td><td>Polimeraz, 3'→5' exo</td><td>Mitokondriyal DNA replikasyonu; Kloroplast</td><td>—</td></tr>
+</tbody></table>
+<ul>
+<li>Ökaryotlarda en az <strong>15 farklı DNA polimeraz</strong> var (η, ι, κ, Rev1, Pol ζ → DNA hasarı bypass)</li>
+<li><strong>PCNA</strong> (Proliferating Cell Nuclear Antigen) = Ökaryotik sliding clamp → Pol δ ile kompleks</li>
+<li>Tipik hayvan hücresinde <strong>20,000-60,000</strong> Pol α molekülü vs. E. coli'de <strong>10-20</strong> Pol III molekülü</li>
+<li>Pol α/Primaz: 7-10 nt RNA primer → 15 nt DNA ile uzatır → Sonra PCNA/Pol δ devralır</li>
+</ul>
+</div>
+
+<!-- 3. KROMATİN YOĞUNLAŞMA DÜZEYLERİ -->
+<div class="subsection">
+<h3>🧬 3. Kromatin Yoğunlaşma Düzeyleri</h3>
+<table><thead><tr><th>Katlanma Düzeyi</th><th>İçerir</th><th>bp/tur</th></tr></thead>
+<tbody>
+<tr><td>DNA çift sarmalı</td><td>Nükleotidler</td><td>10</td></tr>
+<tr><td>Nükleozom</td><td>200 bp (146 bp sarılmış + 20-60 bp bağlayıcı)</td><td>100</td></tr>
+<tr><td>30 nm fiber</td><td>6 nükleozom/tur</td><td>1,200</td></tr>
+<tr><td>Loops (Halka)</td><td>50 Solenoid/halka</td><td>60,000</td></tr>
+<tr><td>Minibant</td><td>18 halka</td><td>1,080,000</td></tr>
+<tr><td>Kromatid</td><td>1,000,000 minibant</td><td>—</td></tr>
+</tbody></table>
+<ul>
+<li>Nükleozom çapı: <strong>10 nm</strong>; Boncuklar arası mesafe: ~14 nm</li>
+<li>Histonlar arginin ve lizin (bazik) amino asitlerden zengindir</li>
+<li><strong>Tuz köprüleri</strong> pozitif yüklü histonlar ile negatif yüklü DNA arasında stabilizasyon sağlar</li>
+<li>H3 ve H4: Tüm ökaryotlarda neredeyse aynı (son derece korunmuş)</li>
+</ul>
+</div>
+
+<!-- 4. TRANSKRİPSİYON EK -->
+<div class="subsection">
+<h3>📝 4. Transkripsiyon — Ek Slayt Detayları</h3>
+
+<h4>RNA Polimeraz Yapısı (E. coli)</h4>
+<ul>
+<li>Core enzim (~390 kDa): 2α (36 kDa) + β (150 kDa) + β' (155 kDa)</li>
+<li>Holoenzim = Core + Sigma (σ) faktörü</li>
+<li>Metal kofaktörler: <strong>Zn²⁺ ve Mg²⁺</strong> → Transkripsiyon sürecine yardımcı</li>
+<li>RNAP "yengeç pençesi" (crab claw) yapısı oluşturur, içinden DNA geçer</li>
+<li>RNAP tercihli başlatma sırası: <strong>ATP > GTP > UTP > CTP</strong></li>
+</ul>
+
+<h4>Alternatif Sigma (σ) Faktörleri — E. coli</h4>
+<table><thead><tr><th>Sigma</th><th>Gen</th><th>İşlev</th></tr></thead>
+<tbody>
+<tr><td>σ70</td><td>RpoD</td><td>"Housekeeping" — Normal büyüme ve metabolizma</td></tr>
+<tr><td>σ54</td><td>RpoN</td><td>Azot-sınırlayıcı koşullar (-24 ve -12 tanıma)</td></tr>
+<tr><td>σ38</td><td>RpoS</td><td>Starvation / Stasyoner faz</td></tr>
+<tr><td>σ32</td><td>RpoH</td><td>Isı şoku (heat-shock)</td></tr>
+<tr><td>σ28</td><td>RpoF</td><td>Flagella sentezi</td></tr>
+<tr><td>σ24</td><td>RpoE</td><td>Ekstrasitoplazma / Aşırı ısı stresi</td></tr>
+<tr><td>σ19</td><td>FecI</td><td>Ferrik sitrat — Demir taşınması</td></tr>
+</tbody></table>
+<ul>
+<li>Farklı sigma faktörleri farklı promoter'ları tanır</li>
+<li>B. subtilis ~20, S. coelicolor ~60 farklı sigma faktörü kullanır</li>
+</ul>
+
+<h4>RNA Polimeraz Doğruluğu (Fidelity)</h4>
+<ul>
+<li>Hata oranı: <strong>10⁻⁴ – 10⁻⁶</strong> (DNA Pol'den çok daha yüksek)</li>
+<li>Proofreading: Yanlış nükleotid ayrılır → Transkripsiyon durur → Polimeraz 1 pozisyon geri gider → Dinükleotid kesilir</li>
+<li>Bu düşük doğruluk sorun değil çünkü her genden birçok RNA kopyası yapılır</li>
+</ul>
+
+<h4>Elongasyon Detayı (E. coli)</h4>
+<ul>
+<li>RNA polimeraz DNA üzerinde ~28-35 bp bölgeyi kaplar</li>
+<li>~17 bp DNA açılır (transcription bubble)</li>
+<li>RNA-DNA hibriti: ~9-12 bp uzunluğunda</li>
+<li>Elongasyon hızı: ~40 nükleotid/saniye</li>
+<li>En uzun transkript: İnsan distrofin geni → <strong>2.4 milyon nükleotid!</strong></li>
+</ul>
+
+<h4>💊 Rifampisin</h4>
+<ul>
+<li>Tüberküloz tedavisinde kullanılan ilaç</li>
+<li>RNA polimeraz enziminin <strong>β alt birimine</strong> spesifik olarak bağlanır</li>
+<li>RNA sentezini inhibe eder</li>
+</ul>
+</div>
+
+<!-- 5. RNA İŞLENME EK -->
+<div class="subsection">
+<h3>🔄 5. RNA İşlenmesi (Processing) — Ek Detaylar</h3>
+
+<h4>rRNA İşlenmesi (Prokaryotlar)</h4>
+<ul>
+<li>E. coli'de rRNA genleri <strong>7 kopya</strong> halinde, kromozomda dağınık operonlar şeklinde</li>
+<li>Her operon: 16S + 23S + 5S rRNA + 1-4 tRNA kodlama sekansı</li>
+<li>İlk transkript: <strong>30S pre-rRNA</strong> (6000 nt), çok kısa ömürlü</li>
+<li>İşleme basamakları:
+  <ol>
+    <li>RNA kendi içinde katlanır (stem-loop)</li>
+    <li>Proteinler bağlanarak RNP kompleksi oluşturur</li>
+    <li>Endonükleazlar (RNase III, P, F) keser → Ekzonükleazlar (RNase M16, M23, M5) düzeltir</li>
+    <li>Kimyasal modifikasyonlar: <strong>2'-OH metilasyon</strong> + <strong>Üridin → Psödoüridin</strong> dönüşümü</li>
+  </ol>
+</li>
+</ul>
+
+<h4>rRNA İşlenmesi (Ökaryotlar)</h4>
+<ul>
+<li><strong>45S pre-rRNA</strong> → 18S + 5.8S + 28S rRNA (RNA Pol I tarafından sentezlenir)</li>
+<li><strong>5S rRNA</strong> ayrıca RNA Pol III tarafından sentezlenir</li>
+<li>5.8S bölgesi 28S rRNA ile baz çifti oluşturmak ZORUNDADIR</li>
+<li><strong>snoRNA (small nucleolar RNA):</strong> Ökaryotik pre-rRNA işlenmesine yardımcı
+  <ul>
+    <li>Ürasil → Psödoürasil dönüşümü</li>
+    <li>2'-O-metilriboz oluşumu</li>
+    <li>snoRNP = snoRNA + protein</li>
+  </ul>
+</li>
+<li>Bu işlem <strong>nükleolusda</strong> gerçekleşir</li>
+</ul>
+
+<h4>tRNA İşlenmesi — Detaylı</h4>
+<ul>
+<li>Uzun pre-tRNA transkriptinden kesilir</li>
+<li><strong>5' uç:</strong> RNase P (endonükleaz) keser — <em>RNase P bir RİBOZİMDİR!</em></li>
+<li><strong>3' uç:</strong> RNase F → 3 nükleotid ötede keser → RNase D (ekzonükleaz) → 3'→5' yönünde düzeltir</li>
+<li><strong>CCA eklenmesi:</strong> 3' uca tRNA nükleotidil transferaz tarafından eklenir (amino asit bağlanma noktası)</li>
+<li>Prokaryotlarda çoğu tRNA geninde CCA DNA'da kodlanmıştır</li>
+<li>Ökaryotlarda CCA transkripsiyon sonrası eklenir</li>
+<li>Baz modifikasyonları: <strong>Dihidroüridin (D), Psödoüridin (Ψ), İnozin (I)</strong></li>
+<li>İnozin → Wobble pozisyonunda U, C veya A ile eşleşebilir → Daha az tRNA gerektirir</li>
+</ul>
+
+<h4>🧪 Ribozimler</h4>
+<ul>
+<li>1980'lerde keşfedildi</li>
+<li><strong>RNase P RNA</strong> → İlk keşfedilen ribozim (M1 RNA katalitik alt birimi)</li>
+<li><strong>23S rRNA</strong> (peptidil transferaz) → Ribozom bir ribozimdir</li>
+<li>"Tüm enzimler proteindir" varsayımını çürüttü</li>
+</ul>
+
+<h4>mRNA İşlenmesi — Ek Detaylar</h4>
+<ul>
+<li>Capping enzimi: <strong>Guaniltransferaz</strong> → 7-metilguanozin (m7G) ekler</li>
+<li><strong>Metiltransferazlar</strong>: 5' terminal G'ye ve komşu 2 nükleotidin 2'-OH riboz şekerine metil grubu ekler</li>
+<li>Polyadenilasyon:
+  <ul>
+    <li>AAUAAA sinyal sekansından ~10-35 nt aşağısında <strong>Ribonükleaz</strong> keser</li>
+    <li><strong>CPSF</strong> (cleavage and polyadenylation specificity factor)</li>
+    <li><strong>CstF</strong> (cleavage stimulation factor)</li>
+    <li><strong>CFI ve CFII</strong></li>
+    <li><strong>PAP</strong> (Poly-A Polymeraz) → 50-250 A nükleotidi ekler</li>
+  </ul>
+</li>
+<li>Histone ve interferon mRNA'larında intron YOKTUR</li>
+<li><strong>hnRNA</strong> (heterogeneous nuclear RNA) = farklı RNA Pol II transkriptlerinden oluşan popülasyon</li>
+</ul>
+
+<h4>İntron Tipleri</h4>
+<table><thead><tr><th>Tip</th><th>Konum</th><th>Splicing</th></tr></thead>
+<tbody>
+<tr><td>Grup I</td><td>Fungal mitokondri, plastidler, Tetrahymena pre-rRNA</td><td>Self-splicing</td></tr>
+<tr><td>Grup II</td><td>Fungal mitokondri, plastidler</td><td>Self-splicing</td></tr>
+<tr><td>Pre-mRNA intronları</td><td>Ökaryotik genler</td><td>Spliceosome</td></tr>
+<tr><td>Pre-tRNA intronları</td><td>tRNA genleri</td><td>Endonükleaz</td></tr>
+</tbody></table>
+<ul>
+<li><strong>GT-AG kuralı:</strong> İntronlar 5' ucunda GT, 3' ucunda AG ile başlar/biter</li>
+<li>Branch point sekansı: <strong>YNCURAY</strong> (R: pürin, Y: pirimidin, N: herhangi baz, A: adenin)</li>
+<li>snRNA'lar → RNA Pol II tarafından sentezlenir → 5'-cap yapısı var → Sitoplazmada proteinlerle birleşir → 2 metil grubu kazanır → Çekirdeğe geri döner</li>
+</ul>
+</div>
+
+<!-- 6. CO vs POST-TRANSLASYONEL MODİFİKASYON -->
+<div class="subsection">
+<h3>🔄 6. Ko-Translasyonel vs Post-Translasyonel Modifikasyonlar</h3>
+<table><thead><tr><th>Özellik</th><th>Ko-Translasyonel</th><th>Post-Translasyonel</th></tr></thead>
+<tbody>
+<tr><td>Zamanlama</td><td>Translasyon SIRASINDA</td><td>Translasyon SONRASINDA</td></tr>
+<tr><td>Ana konum</td><td>RER</td><td>RER, Golgi, endozom, lizozom, sekretuar vezikül</td></tr>
+<tr><td>Örnekler</td><td>Protein katlanma, N-bağlı glikozilasyon, miristoilasyon, prenilasyon, palmitoilasyon</td><td>Fosforilasyon, glikozilasyon, ubikuitinasyon, metilasyon, asetilasyon, proteoliz</td></tr>
+</tbody></table>
+</div>
+
+<!-- 7. PROTEOLİZ DETAYLARI -->
+<div class="subsection">
+<h3>✂️ 7. Proteoliz — Ek Detaylar</h3>
+<ul>
+<li><strong>Sinyal Peptidi:</strong> ~20 hidrofobik amino asit, N-terminalde, sekrete edilecek proteinleri ER'ye (ökaryot) veya plazma membranına (bakteri) yönlendirir</li>
+<li>Sinyal peptidi → Membran kanallarından geçer → <strong>Signal peptidaz</strong> tarafından kesilir</li>
+<li><strong>İnsülin Olgunlaşması:</strong>
+  <ol>
+    <li>PREPROİNSÜLİN (sinyal sekansı + proinsulin)</li>
+    <li>Sinyal sekansı kesilir → PROİNSÜLİN</li>
+    <li>İç peptid kesilir → AKTİF İNSÜLİN (iki zincir S-S bağları ile bağlı)</li>
+  </ol>
+</li>
+<li><strong>HIV proteaz:</strong> HIV replikasyonunda prekürsör polipeptidleri keser → Yapısal proteinler oluşur</li>
+<li>HIV proteaz inhibitörleri → AIDS tedavisinde en etkili ilaçlar arasında</li>
+</ul>
+</div>
+
+<!-- 8. GLİKOZİLASYON -->
+<div class="subsection">
+<h3>🍬 8. Glikozilasyon — Ayrıntılı Yolaklar</h3>
+
+<h4>N-bağlı Glikozilasyon</h4>
+<ol>
+<li>14 şeker rezidüsünden oluşan oligosakkarit (2 N-asetilglukozamin + 3 glukoz + 9 mannoz)</li>
+<li>Lipid taşıyıcı (dolikol fosfat) üzerinde ER'de birleştirilir</li>
+<li>Bütün olarak Asn-X-Ser veya Asn-X-Thr sekansına (X ≠ Pro) transfer edilir</li>
+<li>ER'de 3 glukoz + 1 mannoz çıkarılır</li>
+<li>Golgi'de daha fazla modifikasyon → <strong>High-mannose</strong> veya <strong>Complex</strong> oligosakkaritler</li>
+</ol>
+
+<h4>O-bağlı Glikozilasyon</h4>
+<ul>
+<li>Golgi aparatında gerçekleşir</li>
+<li>Teker teker şeker eklenir (N-bağlıdan farklı)</li>
+<li>Genellikle birkaç rezidüden oluşur</li>
+<li>Bazı nükleer ve sitoplazmik proteinler de O-bağlı N-asetilglukozamin taşır</li>
+</ul>
+</div>
+
+<!-- 9. LİPİDASYON -->
+<div class="subsection">
+<h3>🧈 9. Lipidation — Detaylı Türler</h3>
+<table><thead><tr><th>Tip</th><th>Eklenen Lipid</th><th>Bağlanma Yeri</th><th>İşlev</th></tr></thead>
+<tbody>
+<tr><td><strong>N-Miristoilasyon</strong></td><td>Miristik asit (14C yağ asidi)</td><td>N-terminal Glisin</td><td>Plazma membranı iç yüzüne bağlanma; İnisiyatör Met proteolizle çıkarılır</td></tr>
+<tr><td><strong>Prenilasyon</strong></td><td>Farnesil (15C) veya Geranilgeranil (20C)</td><td>C-terminal yakınındaki Sistein (-SH)</td><td>Membran lokalizasyonu; <strong>Ras onkogen proteinleri</strong> → Kanser bağlantısı</td></tr>
+<tr><td><strong>Palmitoilasyon</strong></td><td>Palmitik asit (16C)</td><td>Sistein (-SH)</td><td>Membrana tersinir bağlanma, sinyal iletimi</td></tr>
+<tr><td><strong>GPI çapası</strong></td><td>Glikolipit</td><td>C-terminal</td><td>Hücre yüzeyi proteinlerini membranın dış yüzüne bağlama</td></tr>
+</tbody></table>
+<ul>
+<li>Prenilasyon 3 basamakta gerçekleşir: (1) Prenyl grubu eklenir (2) Sistein sonrası aa'lar kesilir (3) C-terminal sistein metillenir</li>
+<li><strong>Farnesil transferaz inhibitörleri</strong> → Ras mutasyonlu kanserlerde potansiyel tedavi hedefi</li>
+</ul>
+</div>
+
+<!-- 10. HİDROKSİLASYON -->
+<div class="subsection">
+<h3>💧 10. Hidroksilasyon — Detaylar</h3>
+<ul>
+<li>Kofaktörler: <strong>Fe²⁺</strong> ve <strong>C vitamini (askorbik asit)</strong></li>
+<li><strong>Prolin hidroksilasyonu:</strong> Prolil hidroksilaz → Hidroksiprolin → Kollajenin üçlü sarmal stabilitesi</li>
+<li><strong>Lizin hidroksilasyonu:</strong> Lizil hidroksilaz → Hidroksilizin → Kollajen çapraz bağlanması</li>
+<li><strong>Asparagin hidroksilasyonu:</strong> FIH enzimi → HIF-1α regülasyonu (oksijen yanıtı)</li>
+<li><strong>Tirozin hidroksilasyonu:</strong> Tirozin hidroksilaz → L-DOPA → Katekolaminler (dopamin, norepinefrin, epinefrin)</li>
+</ul>
+</div>
+
+<!-- 11. SOS YANITIMI -->
+<div class="subsection">
+<h3>🆘 11. SOS Yanıtı ve Error-Prone Repair — Detaylı</h3>
+
+<h4>LexA ve RecA Regülasyonu</h4>
+<ol>
+<li><strong>Normal koşullarda (DNA hasarı yok):</strong>
+  <ul>
+    <li>LexA proteini → Transkripsiyon baskılayıcı</li>
+    <li>SOS genlerinin promoterindeki <strong>SOS kutularına</strong> bağlanır</li>
+    <li>Baskılanan genler: recA, umuD, umuC, uvrA, uvrB, sulA</li>
+    <li>Sonuç: SOS yanıtı KAPALI</li>
+  </ul>
+</li>
+<li><strong>DNA hasarı oluştuğunda:</strong>
+  <ul>
+    <li>UV, kimyasal mutagenler veya replikasyon çatalı durması → ssDNA bölgeleri oluşur</li>
+    <li>RecA proteini ssDNA'ya bağlanır → <strong>RecA*</strong> (aktif form) oluşur</li>
+    <li>RecA* → <strong>Ko-proteaz aktivitesi</strong> kazanır</li>
+    <li>RecA* → LexA'nın otoproteolizini stimüle eder → LexA parçalanır</li>
+    <li>SOS genleri serbestleşir → Transkripsiyon başlar</li>
+  </ul>
+</li>
+</ol>
+
+<h4>SOS Yanıtının Sonuçları</h4>
+<ul>
+<li>DNA tamir kapasitesi ARTAR</li>
+<li>Hücre bölünmesi GEÇİCİ olarak İNHİBE edilir</li>
+<li>Mutagenez olasılığı ARTAR</li>
+</ul>
+
+<h4>Translesion DNA Sentezi (TLS)</h4>
+<ul>
+<li>Replikasyon çatalı lezyona ulaşınca → <strong>DNA Pol III durur</strong></li>
+<li><strong>DNA Pol V</strong> devreye girer → Lezyonu atlayarak sentez yapar</li>
+<li>Düşük doğruluk → Yüksek mutasyon oranı → Bu yüzden "Error-Prone" (hataya eğilimli)</li>
+<li><strong>Avantaj:</strong> Hücre ölümünü engeller, replikasyon devam eder</li>
+<li><strong>Dezavantaj:</strong> Mutasyonlar oluşur, genomik stabilite azalır</li>
+</ul>
+</div>
+
+<!-- 12. EK KARŞILAŞTIRMALAR -->
+<div class="subsection">
+<h3>📊 12. Replikasyon vs Transkripsiyon — Detaylı Karşılaştırma</h3>
+<table><thead><tr><th>Özellik</th><th>Replikasyon</th><th>Transkripsiyon</th></tr></thead>
+<tbody>
+<tr><td>Faz</td><td>S fazı</td><td>G1 ve G2 fazları</td></tr>
+<tr><td>Kopyalanan</td><td>Tüm genom</td><td>Sadece belirli genler</td></tr>
+<tr><td>Ürün</td><td>dsDNA (DNA:DNA hibrit)</td><td>ssRNA (DNA:RNA hibrit, geçici)</td></tr>
+<tr><td>Baz eşleşmesi</td><td>A-T, G-C</td><td>A-U, T-A, G-C</td></tr>
+<tr><td>Primer gereksinimi</td><td>EVET (RNA primer)</td><td>HAYIR (de novo sentez)</td></tr>
+<tr><td>Ana enzim</td><td>DNA polimeraz</td><td>RNA polimeraz</td></tr>
+<tr><td>Proofreading</td><td>3'→5' exonükleaz VAR</td><td>YOK (sonradan keşfedilmiş sınırlı aktivite)</td></tr>
+<tr><td>Prekürsörler</td><td>dNTP (dATP, dGTP, dCTP, dTTP)</td><td>NTP (ATP, UTP, GTP, CTP)</td></tr>
+<tr><td>Kalıp</td><td>Her iki zincir</td><td>Tek zincir (her gen için farklı olabilir)</td></tr>
+</tbody></table>
+</div>
+
+<!-- 13. GENETİK KOD EK -->
+<div class="subsection">
+<h3>🧬 13. Genetik Kod — Ek Detaylar</h3>
+
+<h4>21. ve 22. Amino Asitler</h4>
+<ul>
+<li><strong>Selenosistein (21. aa):</strong> UGA (normalde STOP kodonu) tarafından kodlanır</li>
+<li><strong>Pirolizin (22. aa):</strong> UAG (normalde STOP kodonu) tarafından kodlanır — Ohio State Üniversitesi'nde metiltransferaz enziminde keşfedildi</li>
+<li>64 triplet kodonun 60'ı amino asit, 1'i başlatma (AUG), 3'ü durma (UAA, UAG, UGA) kodlar</li>
+</ul>
+
+<h4>Mitokondriyal Genetik Kod Farklılıkları</h4>
+<ul>
+<li>UGA → Standart kodda STOP, memeli/maya mitokondriyasında <strong>Triptofan</strong></li>
+<li>AGA → Standart kodda Arjinin, memeli mitokondriyasında <strong>STOP</strong></li>
+</ul>
+
+<h4>Prolin Özellikleri</h4>
+<ul>
+<li>Serbest amino grubu olmayan TEK amino asit (imino asit)</li>
+<li>Halka yapısında → Yapısal sertlik</li>
+<li>Genellikle α-heliksin sonunda, dönüşlerde veya loop yapılarında bulunur</li>
+<li>Prolin içeren peptid bağı genelde <strong>cis konformasyonda</strong> (diğer tüm aa'lar trans)</li>
+<li><strong>Peptidil prolil izomeraz</strong> → Cis → Trans dönüşümünü katalize eder</li>
+<li>Kollajen yapısında yaygın bulunur</li>
+</ul>
+
+<h4>Orak Hücre Anemisi (Sickle Cell Anemia)</h4>
+<ul>
+<li>Tek bir amino asit değişimi (β-globin geninde: Glu → Val) → Hemoglobin S</li>
+<li>Genetik kodun dejeneratif olmasının önemi: 3. baz değişiklikleri çoğunlukla amino asit DEĞİŞTİRMEZ</li>
+</ul>
+</div>
+
+<!-- 14. HASTALIKLAR TABLOSU -->
+<div class="subsection">
+<h3>🏥 14. Protein Misfolding Hastalıkları</h3>
+<table><thead><tr><th>Hastalık</th><th>İlgili Protein</th></tr></thead>
+<tbody>
+<tr><td>Kistik Fibrozis</td><td>CFTR</td></tr>
+<tr><td>Huntington Hastalığı</td><td>Huntingtin</td></tr>
+<tr><td>Alzheimer Hastalığı</td><td>β-amiloid</td></tr>
+<tr><td>Parkinson Hastalığı</td><td>α-sinüklein</td></tr>
+<tr><td>Retinitis Pigmentosa</td><td>Rodopsin</td></tr>
+<tr><td>Katarakt</td><td>α-kristalin</td></tr>
+<tr><td>Kanser</td><td>p53, VHL</td></tr>
+<tr><td>CJD / BSE (Deli Dana)</td><td>Prion proteini</td></tr>
+<tr><td>Orak Hücre Anemisi</td><td>Hemoglobin</td></tr>
+</tbody></table>
+</div>
+
+<!-- 15. ÖNEMLİ SORU-CEVAPLAR -->
+<div class="subsection">
+<h3>❓ 15. Slaytlardan Kritik Soru-Cevaplar</h3>
+
+<div class="exam-question">
+<p><strong>S:</strong> OriC bölgesi neden A ve T bazlarından zengindir?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> A-T arasında sadece 2 hidrojen bağı vardır (G-C arasında 3). Bu nedenle zincirler daha kolay ayrılır ve replikasyon başlatılması kolaylaşır.</p>
+</div>
+</div>
+
+<div class="exam-question">
+<p><strong>S:</strong> Hücrede 3'→5' yönünde sentez yapan bir enzim olsaydı proofreading neden çalışmazdı?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> 3'→5' büyüyen zincirde nükleotid trifosfat 5' ucunda olurdu. Yanlış baz çıkarılırsa 5' fosfat grupları da kaybolur — bu gruplar polimerizasyon için enerji kaynağıdır. Dolayısıyla zincir uzayamaz.</p>
+</div>
+</div>
+
+<div class="exam-question">
+<p><strong>S:</strong> OriC kopyasını taşıyan plazmid hücreye eklenirse replikasyon başlama hızına etkisi ne olur?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> DnaA:OriC oranı düşer → Replikasyon başlama hızı AZALIR. Ekstra DnaC eklenmesi bu oranı etkilemez.</p>
+</div>
+</div>
+
+<div class="exam-question">
+<p><strong>S:</strong> Prokaryotlarda polisistronik mRNA mümkünken ökaryotlarda neden mümkün değildir?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> Prokaryotlarda ribozom mRNA üzerindeki Ribozom Bağlanma Bölgesine (RBS/Shine-Dalgarno) bağlanır → Birden fazla RBS olabilir → Birden fazla polipeptid. Ökaryotlarda küçük alt ünite 5' cap'e bağlanır → İlk AUG'yi tarar → Tek 5' cap = tek polipeptid.</p>
+</div>
+</div>
+
+<div class="exam-question">
+<p><strong>S:</strong> Transkripsiyon sırasında hatalar olmasına rağmen son proteinde neden etki görülmeyebilir?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> Genetik kod dejeneratiftir — birden fazla kodon aynı amino asidi kodlar. Bu yüzden mutasyon olsa bile amino asit değişmeyebilir (özellikle 3. baz değişiklikleri).</p>
+</div>
+</div>
+
+<div class="exam-question">
+<p><strong>S:</strong> 5'→5' bağlantısı nerede bulunabilir?</p>
+<div class="answer" style="display:block;">
+<p><strong>C:</strong> Sadece lineer RNA/DNA fragmanının ucunda olabilir. Örnek: mRNA'nın 5' CAP yapısı (7-metilguanozin 5'-5' fosfodiester bağı ile bağlanır). Dairesel DNA'da (plazmid) 5'→5' bağlantı BULUNAMAZ çünkü uçlar yoktur.</p>
+</div>
+</div>
+</div>
+
+</section>
+<!-- ===================== SLAYT EK NOTLARI SON ===================== -->
+
+</div><!-- end main-content -->
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Drawing Mode Toggle — sol alt köşe, her şeyin üzerinde -->
+<button id="drawModeToggle" title="Not Alma Modu"
+  style="position:fixed;bottom:24px;left:24px;z-index:99999;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,0.3);background:rgba(15,23,42,0.95);color:#e2e8f0;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.6);touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;">
+  ✏️
+</button>
+
+<!-- Drawing Canvas — pointer-events none başlangıçta -->
+<canvas id="drawingCanvas"></canvas>
+
+<!-- Drawing Toolbar — bottom center, above everything -->
+<div class="draw-toolbar" id="drawToolbar">
+  <!-- Tools -->
+  <button class="draw-btn active" id="penBtn" data-tool="pen">
+    🖊️<span class="tooltip">Kalem</span>
+  </button>
+  <button class="draw-btn" id="highlighterBtn" data-tool="highlighter">
+    🖍️<span class="tooltip">Fosforlu</span>
+  </button>
+  <button class="draw-btn" id="eraserBtn" data-tool="eraser">
+    🧹<span class="tooltip">Silgi</span>
+  </button>
+
+  <div class="separator"></div>
+
+  <!-- Colors -->
+  <div class="color-swatch selected" data-color="#3b82f6" style="background:#3b82f6" title="Mavi"></div>
+  <div class="color-swatch" data-color="#f43f5e" style="background:#f43f5e" title="Kırmızı"></div>
+  <div class="color-swatch" data-color="#10b981" style="background:#10b981" title="Yeşil"></div>
+  <div class="color-swatch" data-color="#f59e0b" style="background:#f59e0b" title="Sarı"></div>
+  <div class="color-swatch" data-color="#8b5cf6" style="background:#8b5cf6" title="Mor"></div>
+  <div class="color-swatch" data-color="#e2e8f0" style="background:#e2e8f0" title="Beyaz"></div>
+
+  <div class="separator"></div>
+
+  <!-- Size slider -->
+  <input type="range" class="size-slider" id="sizeSlider" min="1" max="20" value="3" title="Kalınlık">
+
+  <div class="separator"></div>
+
+  <!-- Undo / Redo / Clear -->
+  <button class="draw-btn" id="undoBtn">
+    ↩️<span class="tooltip">Geri Al</span>
+  </button>
+  <button class="draw-btn" id="redoBtn">
+    ↪️<span class="tooltip">Yinele</span>
+  </button>
+  <button class="draw-btn" id="clearBtn">
+    🗑️<span class="tooltip">Tümünü Sil</span>
+  </button>
+</div>
+
+<!-- Sync Status -->
+<div class="sync-status" id="syncStatus"></div>
+
+<script>
+// Toggle answer visibility
+function toggleAnswer(btn) {
+  const answer = btn.previousElementSibling;
+  if (answer.style.display === 'none') {
+    answer.style.display = 'block';
+    btn.textContent = '🙈 Cevabı Gizle';
+  } else {
+    answer.style.display = 'none';
+    btn.textContent = '👁️ Cevabı Göster';
+  }
+}
+
+function showAllAnswers() {
+  document.querySelectorAll('.q-answer').forEach(a => a.style.display = 'block');
+  document.querySelectorAll('.toggle-answer').forEach(b => b.textContent = '🙈 Cevabı Gizle');
+}
+
+function hideAllAnswers() {
+  document.querySelectorAll('.q-answer').forEach(a => a.style.display = 'none');
+  document.querySelectorAll('.toggle-answer').forEach(b => b.textContent = '👁️ Cevabı Göster');
+}
+
+// Glossary search
+function filterGlossary() {
+  const query = document.getElementById('glossarySearch').value.toLowerCase();
+  const rows = document.querySelectorAll('#glossaryBody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(query) ? '' : 'none';
+  });
+}
+
+// Sidebar toggle (desktop/mobile)
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const mainContent = document.getElementById('mainContent');
+  
+  if (window.innerWidth > 900) {
+    sidebar.classList.toggle('hidden');
+    mainContent.classList.toggle('expanded');
+  } else {
+    sidebar.classList.toggle('visible');
+  }
+}
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('.section[id], .content-section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActiveNav() {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    if (pageYOffset >= sectionTop - 150) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href').includes(current)) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// Progress bar
+function updateProgress() {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById("progressBar").style.width = scrolled + "%";
+}
+
+// Back to top button
+function updateBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 500) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+}
+
+window.addEventListener('scroll', () => {
+  updateActiveNav();
+  updateProgress();
+  updateBackToTop();
+});
+
+// Close sidebar on link click (mobile)
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('visible');
+    }
+  });
+});
+
+// ==========================================
+// DRAWING / ANNOTATION SYSTEM — Tablet/Stylus
+// ==========================================
+(function() {
+  const STORAGE_KEY = 'molbio_drawing_data';
+  const canvas = document.getElementById('drawingCanvas');
+  const ctx = canvas.getContext('2d');
+  const toolbar = document.getElementById('drawToolbar');
+  const modeToggle = document.getElementById('drawModeToggle');
+
+  let isDrawingMode = false;
+  let isPointerDown = false;
+  let currentTool = 'pen';
+  let currentColor = '#3b82f6';
+  let currentSize = 3;
+  let strokes = [];
+  let currentStroke = null;
+  let redoStack = [];
+  let dpr = 1;
+  let needsRedraw = false;
+  let saveTimer = null;
+  // Track active pointer id to ignore secondary touches
+  let activePointerId = null;
+
+  // --- Canvas sizing ---
+  function resizeCanvas() {
+    dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    // Do NOT use setTransform here; we handle dpr manually in draw calls
+    redrawVisible();
+  }
+
+  // --- Get position relative to PAGE (not viewport) ---
+  // Works for mouse, touch, and Apple Pencil/stylus
+  function getEventPagePos(e) {
+    // PointerEvent: clientX/Y available; add scroll for page coords
+    if (typeof e.clientX === 'number') {
+      return {
+        x: e.clientX + window.scrollX,
+        y: e.clientY + window.scrollY
+      };
+    }
+    // Fallback: TouchEvent (should not reach here but just in case)
+    if (e.touches && e.touches.length > 0) {
+      return {
+        x: e.touches[0].clientX + window.scrollX,
+        y: e.touches[0].clientY + window.scrollY
+      };
+    }
+    return { x: 0, y: 0 };
+  }
+
+  // --- Check if stroke is visible in viewport ---
+  function isStrokeVisible(stroke) {
+    if (!stroke.bounds) computeBounds(stroke);
+    const b = stroke.bounds;
+    const sx = window.scrollX, sy = window.scrollY;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    return !(b.maxX < sx || b.minX > sx + vw || b.maxY < sy || b.minY > sy + vh);
+  }
+
+  function computeBounds(stroke) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const p of stroke.points) {
+      if (p.x < minX) minX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y > maxY) maxY = p.y;
+    }
+    const pad = (stroke.tool === 'highlighter' ? stroke.size * 4 : stroke.size) / 2 + 2;
+    stroke.bounds = { minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad };
+  }
+
+  // --- Draw a single stroke (physical pixel coords) ---
+  function drawStrokeToCtx(stroke, phyOffX, phyOffY) {
+    const pts = stroke.points;
+    if (pts.length < 2) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (stroke.tool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = stroke.size * dpr;
+    } else if (stroke.tool === 'highlighter') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = stroke.color;
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = stroke.size * 4 * dpr;
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.size * dpr;
+    }
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x * dpr + phyOffX, pts[0].y * dpr + phyOffY);
+    for (let i = 1; i < pts.length; i++) {
+      const prev = pts[i - 1];
+      const curr = pts[i];
+      const mx = (prev.x + curr.x) / 2 * dpr + phyOffX;
+      const my = (prev.y + curr.y) / 2 * dpr + phyOffY;
+      ctx.quadraticCurveTo(prev.x * dpr + phyOffX, prev.y * dpr + phyOffY, mx, my);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last.x * dpr + phyOffX, last.y * dpr + phyOffY);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // --- Redraw all visible strokes ---
+  function redrawVisible() {
+    const w = canvas.width, h = canvas.height; // physical pixels
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    // Physical pixel offset: page coords need to be shifted by -scroll * dpr
+    const phyOffX = -window.scrollX * dpr;
+    const phyOffY = -window.scrollY * dpr;
+    for (const s of strokes) {
+      if (isStrokeVisible(s)) drawStrokeToCtx(s, phyOffX, phyOffY);
+    }
+    if (currentStroke && currentStroke.points.length >= 2) {
+      drawStrokeToCtx(currentStroke, phyOffX, phyOffY);
+    }
+    ctx.restore();
+  }
+
+  function requestRedraw() {
+    if (!needsRedraw) {
+      needsRedraw = true;
+      requestAnimationFrame(() => {
+        needsRedraw = false;
+        redrawVisible();
+      });
+    }
+  }
+
+  window.addEventListener('scroll', requestRedraw, { passive: true });
+
+  // -------------------------------------------------------
+  // POINTER EVENTS — works for mouse, touch, Apple Pencil
+  // We use { passive: false } so preventDefault() works
+  // -------------------------------------------------------
+
+  function onPointerDown(e) {
+    if (!isDrawingMode) return;
+    // Only respond to pen/stylus or primary touch; ignore secondary fingers
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
+    // For stylus (Apple Pencil, S Pen): pointerType === 'pen'
+    // For finger: pointerType === 'touch'
+    // For mouse: pointerType === 'mouse'
+    // We want to draw with pen/stylus and NOT scroll.
+    // With finger we also draw in draw mode (scroll is disabled by touch-action: none on canvas)
+    e.preventDefault();
+
+    activePointerId = e.pointerId;
+    isPointerDown = true;
+
+    const pos = getEventPagePos(e);
+    currentStroke = {
+      tool: currentTool,
+      color: currentColor,
+      size: currentSize,
+      points: [pos],
+      pressure: e.pressure || 1
+    };
+
+    // Capture pointer so we get events even if pointer leaves canvas
+    try { canvas.setPointerCapture(e.pointerId); } catch(_) {}
+  }
+
+  function onPointerMove(e) {
+    if (!isPointerDown || !currentStroke) return;
+    if (e.pointerId !== activePointerId) return;
+    e.preventDefault();
+
+    const pos = getEventPagePos(e);
+    const last = currentStroke.points[currentStroke.points.length - 1];
+    const dx = pos.x - last.x, dy = pos.y - last.y;
+    // Min distance threshold — smaller = smoother, slightly more points
+    if (dx * dx + dy * dy < 4) return;
+
+    currentStroke.points.push(pos);
+
+    // Incremental draw of last segment only (fast path)
+    const pts = currentStroke.points;
+    if (pts.length < 2) return;
+    const prev = pts[pts.length - 2];
+    const curr = pts[pts.length - 1];
+    const ox = (-window.scrollX) * dpr;
+    const oy = (-window.scrollY) * dpr;
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); // identity — we work in physical pixels
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (currentStroke.tool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = currentStroke.size * dpr;
+    } else if (currentStroke.tool === 'highlighter') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = currentStroke.size * 4 * dpr;
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.size * dpr;
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(prev.x * dpr + ox, prev.y * dpr + oy);
+    ctx.lineTo(curr.x * dpr + ox, curr.y * dpr + oy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function onPointerUp(e) {
+    if (!isPointerDown || !currentStroke) return;
+    if (e.pointerId !== activePointerId) return;
+    e.preventDefault();
+
+    isPointerDown = false;
+    activePointerId = null;
+
+    if (currentStroke.points.length > 1) {
+      computeBounds(currentStroke);
+      strokes.push(currentStroke);
+      redoStack = [];
+      debounceSave();
+    }
+    currentStroke = null;
+    requestRedraw(); // clean redraw to fix any incremental artifacts
+  }
+
+  function onPointerCancel(e) {
+    if (e.pointerId !== activePointerId) return;
+    isPointerDown = false;
+    activePointerId = null;
+    currentStroke = null;
+    requestRedraw();
+  }
+
+  // Attach with passive:false so preventDefault works (needed on iOS/iPad)
+  canvas.addEventListener('pointerdown',   onPointerDown,   { passive: false });
+  canvas.addEventListener('pointermove',   onPointerMove,   { passive: false });
+  canvas.addEventListener('pointerup',     onPointerUp,     { passive: false });
+  canvas.addEventListener('pointercancel', onPointerCancel, { passive: false });
+
+  // -------------------------------------------------------
+  // TOUCH FALLBACK — for iPad Safari when pointer events
+  // don't fire reliably (e.g. after recent scroll)
+  // We guard with isPointerDown so there's no double-fire
+  // -------------------------------------------------------
+  function getTouchPagePos(touch) {
+    return {
+      x: touch.clientX + window.scrollX,
+      y: touch.clientY + window.scrollY
+    };
+  }
+
+  canvas.addEventListener('touchstart', (e) => {
+    if (!isDrawingMode || isPointerDown) return;
+    e.preventDefault();
+    const t = e.changedTouches[0];
+    activePointerId = 'touch_' + t.identifier;
+    isPointerDown = true;
+    const pos = getTouchPagePos(t);
+    currentStroke = { tool: currentTool, color: currentColor, size: currentSize, points: [pos] };
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    if (!isPointerDown || !currentStroke) return;
+    e.preventDefault();
+    const t = Array.from(e.changedTouches).find(t => 'touch_' + t.identifier === activePointerId);
+    if (!t) return;
+    const pos = getTouchPagePos(t);
+    const last = currentStroke.points[currentStroke.points.length - 1];
+    const dx = pos.x - last.x, dy = pos.y - last.y;
+    if (dx * dx + dy * dy < 4) return;
+    currentStroke.points.push(pos);
+    const pts = currentStroke.points;
+    if (pts.length < 2) return;
+    const prev = pts[pts.length - 2];
+    const curr = pts[pts.length - 1];
+    const phyOffX = -window.scrollX * dpr;
+    const phyOffY = -window.scrollY * dpr;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (currentStroke.tool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = currentStroke.size * dpr;
+    } else if (currentStroke.tool === 'highlighter') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = currentStroke.color; ctx.globalAlpha = 0.3;
+      ctx.lineWidth = currentStroke.size * 4 * dpr;
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.size * dpr;
+    }
+    ctx.beginPath();
+    ctx.moveTo(prev.x * dpr + phyOffX, prev.y * dpr + phyOffY);
+    ctx.lineTo(curr.x * dpr + phyOffX, curr.y * dpr + phyOffY);
+    ctx.stroke();
+    ctx.restore();
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', (e) => {
+    if (!isPointerDown || !currentStroke) return;
+    const t = Array.from(e.changedTouches).find(t => 'touch_' + t.identifier === activePointerId);
+    if (!t) return;
+    e.preventDefault();
+    isPointerDown = false;
+    activePointerId = null;
+    if (currentStroke.points.length > 1) {
+      computeBounds(currentStroke);
+      strokes.push(currentStroke);
+      redoStack = [];
+      debounceSave();
+    }
+    currentStroke = null;
+    requestRedraw();
+  }, { passive: false });
+
+  canvas.addEventListener('touchcancel', () => {
+    isPointerDown = false; activePointerId = null; currentStroke = null; requestRedraw();
+  }, { passive: false });
+
+  // Prevent browser context menu on long press (tablet)
+  canvas.addEventListener('contextmenu', (e) => {
+    if (isDrawingMode) e.preventDefault();
+  });
+
+  // iPad Safari: use touchend for immediate response (no 300ms delay)
+  let toggleFired = false;
+  function handleToggle(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (toggleFired) { toggleFired = false; return; }
+    toggleFired = true;
+    setTimeout(() => { toggleFired = false; }, 400);
+
+    isDrawingMode = !isDrawingMode;
+
+    // Canvas
+    canvas.style.pointerEvents = isDrawingMode ? 'auto' : 'none';
+    canvas.style.touchAction   = isDrawingMode ? 'none' : 'auto';
+    canvas.style.webkitUserSelect = isDrawingMode ? 'none' : 'auto';
+
+    // Toolbar
+    toolbar.classList.toggle('visible', isDrawingMode);
+
+    // Button visual
+    modeToggle.textContent = isDrawingMode ? '✅' : '✏️';
+    modeToggle.style.background = isDrawingMode
+      ? 'linear-gradient(135deg,#3b82f6,#8b5cf6)'
+      : 'rgba(15,23,42,0.95)';
+    modeToggle.style.borderColor = isDrawingMode
+      ? 'transparent'
+      : 'rgba(255,255,255,0.3)';
+    modeToggle.style.boxShadow = isDrawingMode
+      ? '0 4px 24px rgba(59,130,246,0.5)'
+      : '0 4px 24px rgba(0,0,0,0.6)';
+
+    updateCursor();
+
+    if (!isDrawingMode) {
+      isPointerDown = false;
+      activePointerId = null;
+      currentStroke = null;
+      requestRedraw();
+    }
+  }
+
+  modeToggle.addEventListener('touchend', handleToggle, { passive: false });
+  modeToggle.addEventListener('click',    handleToggle);
+
+  function updateCursor() {
+    if (!isDrawingMode) {
+      canvas.style.cursor = 'default';
+    } else if (currentTool === 'eraser') {
+      canvas.style.cursor = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='4' y='4' width='16' height='16' rx='3' fill='%23ff475a' fill-opacity='0.5' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E\") 12 12, auto";
+    } else if (currentTool === 'highlighter') {
+      canvas.style.cursor = 'crosshair';
+    } else {
+      canvas.style.cursor = 'crosshair';
+    }
+  }
+
+  // --- Tool selection — handle both click and touchend for iPad ---
+  document.querySelectorAll('.draw-btn[data-tool]').forEach(btn => {
+    function selectTool(e) {
+      e.preventDefault();
+      currentTool = btn.dataset.tool;
+      document.querySelectorAll('.draw-btn[data-tool]').forEach(b => {
+        b.classList.remove('active', 'active-eraser');
+      });
+      if (currentTool === 'eraser') {
+        btn.classList.add('active-eraser');
+      } else {
+        btn.classList.add('active');
+      }
+      updateCursor();
+    }
+    btn.addEventListener('touchend', selectTool, { passive: false });
+    btn.addEventListener('click', selectTool);
+  });
+
+  // --- Color selection ---
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    function selectColor(e) {
+      e.preventDefault();
+      currentColor = swatch.dataset.color;
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+      swatch.classList.add('selected');
+      if (currentTool === 'eraser') {
+        currentTool = 'pen';
+        document.querySelectorAll('.draw-btn[data-tool]').forEach(b => b.classList.remove('active', 'active-eraser'));
+        document.getElementById('penBtn').classList.add('active');
+        updateCursor();
+      }
+    }
+    swatch.addEventListener('touchend', selectColor, { passive: false });
+    swatch.addEventListener('click', selectColor);
+  });
+
+  // --- Size slider ---
+  document.getElementById('sizeSlider').addEventListener('input', (e) => {
+    currentSize = parseInt(e.target.value);
+  });
+
+  // --- Undo ---
+  function doUndo(e) { e && e.preventDefault(); if (strokes.length === 0) return; redoStack.push(strokes.pop()); requestRedraw(); debounceSave(); }
+  document.getElementById('undoBtn').addEventListener('touchend', doUndo, { passive: false });
+  document.getElementById('undoBtn').addEventListener('click', doUndo);
+
+  // --- Redo ---
+  function doRedo(e) { e && e.preventDefault(); if (redoStack.length === 0) return; strokes.push(redoStack.pop()); requestRedraw(); debounceSave(); }
+  document.getElementById('redoBtn').addEventListener('touchend', doRedo, { passive: false });
+  document.getElementById('redoBtn').addEventListener('click', doRedo);
+
+  // --- Clear all ---
+  function doClear(e) {
+    e && e.preventDefault();
+    if (strokes.length === 0) return;
+    if (confirm('Tüm çizimleri silmek istediğine emin misin?')) {
+      strokes = [];
+      redoStack = [];
+      requestRedraw();
+      debounceSave();
+    }
+  }
+  document.getElementById('clearBtn').addEventListener('touchend', doClear, { passive: false });
+  document.getElementById('clearBtn').addEventListener('click', doClear);
+
+  // --- localStorage (debounced) ---
+  const syncEl = document.getElementById('syncStatus');
+
+  function showStatus(msg, cls) {
+    if (!syncEl) return;
+    syncEl.textContent = msg;
+    syncEl.className = 'sync-status visible ' + cls;
+    clearTimeout(syncEl._t);
+    syncEl._t = setTimeout(() => syncEl.classList.remove('visible'), 2000);
+  }
+
+  function debounceSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        const toSave = strokes.slice(-800).map(s => ({
+          tool: s.tool, color: s.color, size: s.size, points: s.points
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        showStatus('💾 Kaydedildi', 'saved');
+      } catch(err) {
+        // localStorage quota exceeded — trim older strokes
+        try {
+          const toSave = strokes.slice(-200).map(s => ({
+            tool: s.tool, color: s.color, size: s.size, points: s.points
+          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+          showStatus('💾 Kaydedildi (kırpıldı)', 'saved');
+        } catch(e2) {
+          showStatus('❌ Kayıt hatası', 'error');
+        }
+      }
+    }, 600);
+  }
+
+  function loadFromStorage() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed)) {
+          strokes = parsed;
+          strokes.forEach(s => computeBounds(s));
+          requestRedraw();
+          showStatus('📂 ' + strokes.length + ' çizim yüklendi', 'saved');
+        }
+      }
+    } catch(e) { console.warn('Drawing load failed:', e); }
+  }
+
+  // --- Init ---
+  function init() {
+    resizeCanvas();
+    loadFromStorage();
+  }
+
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+  });
+
+  if (document.readyState === 'complete') init();
+  else window.addEventListener('load', init);
+})();
+</script>
+
+</body>
+</html>
